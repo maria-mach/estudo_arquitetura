@@ -58,8 +58,8 @@ body {
   background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(245, 158, 11, 0.06), transparent 60%);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 15.5px;
-  line-height: 1.65;
+  font-size: 16px;
+  line-height: 1.8;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -76,17 +76,17 @@ a:hover {
 code {
   font-family: var(--font-mono);
   font-size: 0.88em;
-  background: rgba(148, 163, 184, 0.12);
+  background: rgba(148, 163, 184, 0.13);
   color: #f1f5f9;
-  padding: 0.14em 0.42em;
+  padding: 0.16em 0.46em;
   border-radius: 5px;
 }
 
 pre {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.6;
+  font-size: 0.87rem;
+  line-height: 1.65;
   overflow-x: auto;
 }
 
@@ -98,25 +98,25 @@ pre code {
 }
 
 h1, h2, h3, h4 {
-  margin: 0 0 0.6em;
-  line-height: 1.25;
+  margin: 0 0 0.7em;
+  line-height: 1.3;
   letter-spacing: -0.02em;
   color: #f8fafc;
 }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 1.25rem;
   color: var(--text-secondary);
 }
 
 ul, ol {
-  margin: 0 0 1.1rem;
-  padding-left: 1.35rem;
+  margin: 0 0 1.4rem;
+  padding-left: 1.4rem;
   color: var(--text-secondary);
 }
 
 li {
-  margin-bottom: 0.4rem;
+  margin-bottom: 0.7rem;
 }
 
 strong {
@@ -1496,5 +1496,418 @@ tbody tr:hover {
 
   .header-progress-bar {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   Componentes Visuais Didáticos (Exemplos em Tópicos + Diagramas de Cálculo)
+   ========================================================================== */
+.topic-block {
+  padding: 30px 32px;
+  margin-bottom: 28px;
+}
+
+.topic-block > h3 {
+  margin-bottom: 18px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Cartão de Exemplo Dedicado */
+.example-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  margin: 22px 0;
+}
+
+.example-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--border-strong);
+}
+
+.example-badge {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #0b0f14;
+  background: var(--accent);
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+
+.example-badge.green {
+  background: var(--green);
+}
+
+.example-badge.red {
+  background: var(--red);
+  color: #fff;
+}
+
+.example-badge.cyan {
+  background: var(--cyan);
+}
+
+.example-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #f8fafc;
+  margin: 0;
+}
+
+/* Lista de Passos em Tópicos Numerados */
+.step-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.step-list > li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+  margin: 0;
+  padding: 12px 14px;
+  background: rgba(10, 14, 19, 0.55);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.step-num {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: var(--accent-hover);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.step-body {
+  min-width: 0;
+}
+
+.step-body strong.step-heading {
+  display: block;
+  color: #f8fafc;
+  font-size: 0.96rem;
+  margin-bottom: 6px;
+}
+
+.step-body p {
+  margin: 0 0 8px;
+  font-size: 0.94rem;
+}
+
+.step-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* Grade Visual de Bits (cada bit numa caixinha com peso em cima) */
+.bit-diagram-wrap {
+  overflow-x: auto;
+  margin: 12px 0 4px;
+}
+
+.bit-boxes {
+  display: inline-flex;
+  gap: 6px;
+  align-items: flex-end;
+}
+
+.bit-boxes.has-gap .bit-box:nth-child(4) {
+  margin-right: 10px;
+}
+
+.bit-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+}
+
+.bit-weight {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.bit-val {
+  width: 44px;
+  height: 40px;
+  border-radius: 7px;
+  background: var(--bg-code);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.bit-box.on .bit-val {
+  background: var(--cyan-soft);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7dd3fc;
+}
+
+.bit-box.msb .bit-weight {
+  color: var(--accent-hover);
+  font-weight: 700;
+}
+
+.bit-box.msb .bit-val {
+  background: var(--accent-soft);
+  border-color: rgba(245, 158, 11, 0.6);
+  color: var(--accent-hover);
+}
+
+.bit-box.msb-neg .bit-weight {
+  color: #f87171;
+  font-weight: 700;
+}
+
+.bit-box.msb-neg .bit-val {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.6);
+  color: #fca5a5;
+}
+
+.bit-box.green .bit-val {
+  background: var(--green-soft);
+  border-color: rgba(16, 185, 129, 0.55);
+  color: #6ee7b7;
+}
+
+.bit-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Diagrama de Grupos de 4 Bits (Nibbles -> Hex) */
+.nibble-diagram {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 12px 0;
+}
+
+.nibble-group {
+  background: var(--bg-code);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 200px;
+}
+
+.nibble-arrow {
+  font-family: var(--font-mono);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+
+.nibble-hex {
+  font-family: var(--font-mono);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #34d399;
+  background: var(--green-soft);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 4px 16px;
+  border-radius: 6px;
+}
+
+/* Diagrama Visual de Soma Binária Alinhada */
+.visual-sum-wrap {
+  overflow-x: auto;
+  margin: 12px 0;
+}
+
+.visual-sum-table {
+  border-collapse: separate;
+  border-spacing: 5px;
+  width: auto;
+  margin: 0;
+  font-family: var(--font-mono);
+}
+
+.visual-sum-table td {
+  padding: 0;
+  border: none;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.visual-sum-table .sum-label {
+  text-align: right;
+  padding-right: 12px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.visual-sum-table .sum-cell {
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.visual-sum-table .sum-cell.carry {
+  height: 24px;
+  background: transparent;
+  border: none;
+  font-size: 0.78rem;
+  color: var(--cyan);
+}
+
+.visual-sum-table .sum-cell.msb {
+  background: var(--accent-soft);
+  border-color: rgba(245, 158, 11, 0.55);
+  color: var(--accent-hover);
+}
+
+.visual-sum-table .sum-cell.msb-err {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #fca5a5;
+}
+
+.visual-sum-table .sum-cell.res {
+  background: var(--green-soft);
+  border-color: rgba(16, 185, 129, 0.5);
+  color: #6ee7b7;
+}
+
+.visual-sum-table .sum-cell.discard {
+  background: transparent;
+  border: 1px dashed var(--text-muted);
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.visual-sum-table .sum-divider td {
+  height: 2px;
+  background: var(--border-strong);
+  padding: 0;
+}
+
+/* Diagrama de Divisões Sucessivas */
+.ladder-wrap {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+  margin: 12px 0;
+}
+
+.ladder-arrow-box {
+  background: var(--accent-soft);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent-hover);
+  line-height: 1.5;
+}
+
+/* Resultado Destacado */
+.result-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--green-soft);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  color: #a7f3d0;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 8px;
+  margin-top: 8px;
+}
+
+.result-pill.error {
+  background: var(--red-soft);
+  border-color: rgba(239, 68, 68, 0.5);
+  color: #fecaca;
+}
+
+/* Diagramas SVG */
+.svg-diagram {
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 16px 0;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.svg-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (max-width: 720px) {
+  .topic-block {
+    padding: 20px 16px;
+  }
+
+  .example-card {
+    padding: 16px 14px;
+  }
+
+  .ladder-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .bit-box {
+    min-width: 34px;
+  }
+
+  .bit-val {
+    width: 34px;
+    height: 34px;
+    font-size: 0.92rem;
   }
 }

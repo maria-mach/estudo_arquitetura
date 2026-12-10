@@ -211,137 +211,580 @@
           <h2>Bases Numéricas, Complemento de 2 e IEEE 754</h2>
           <p class="module-lead">
             Tudo no computador são fios ligados (<code>1</code>) ou desligados (<code>0</code>).
-            Aqui você aprende as 4 contas garantidas na prova: conversão de bases, inteiros negativos, detecção de <em>overflow</em> e ponto flutuante IEEE 754.
+            Veja abaixo as 4 contas garantidas na prova, explicadas passo a passo com diagramas visuais.
           </p>
         </div>
 
         <!-- 1.1 Conversões -->
         <div class="topic-block">
           <h3><span class="topic-tag">1.1</span> Conversões: Binário, Decimal e Hexadecimal</h3>
-          <div class="callout analogy">
-            <div class="callout-title">Analogia rápida</div>
-            <p>No decimal, cada casa vale uma potência de 10 (1, 10, 100...). No binário, cada bit vale uma potência de 2 (<code>1, 2, 4, 8, 16, 32, 64, 128</code>). Já o <strong>Hexadecimal</strong> é só um "apelido compacto": cada dígito hex substitui exatamente <strong>4 bits</strong> (1 <em>nibble</em>).</p>
-          </div>
-          <ul>
-            <li><strong>Binário → Decimal:</strong> multiplique cada bit por seu peso <code>2ⁿ</code> (da direita para a esquerda, começando em <code>2⁰ = 1</code>) e some. Para bits após a vírgula, os pesos são <code>2⁻¹ = 0,5</code>, <code>2⁻² = 0,25</code>, <code>2⁻³ = 0,125</code>.</li>
-            <li><strong>Decimal → Binário (inteiro):</strong> faça divisões sucessivas por 2 e leia os restos <strong>de baixo para cima</strong>.</li>
-            <li><strong>Decimal → Binário (fração):</strong> multiplique sucessivamente por 2 e pegue a parte inteira (<code>0</code> ou <code>1</code>) <strong>de cima para baixo</strong>.</li>
-            <li><strong>Binário ↔ Hexadecimal:</strong> agrupe os bits de 4 em 4 (da direita para a esquerda) e converta cada grupo usando <code>0–9</code> e <code>A(10)–F(15)</code>.</li>
-          </ul>
-          <div class="math-box">
-Exemplo clássico: <span class="hl-cyan">1101_0110₂</span> → Hexadecimal e Decimal (sem sinal)
-• Agrupando 4 bits: <span class="hl-amber">1101</span> (= 8+4+1 = 13 = <span class="hl-green">D</span>)  |  <span class="hl-amber">0110</span> (= 4+2 = <span class="hl-green">6</span>)  →  <span class="hl-green">0xD6</span>
-• Para Decimal: 128 + 64 + 16 + 4 + 2 = <span class="hl-green">214</span>  (ou 13×16 + 6 = 214 ✓)
 
-Tabela de ouro (decore A–F):  A=10 (1010) | B=11 (1011) | C=12 (1100) | D=13 (1101) | E=14 (1110) | F=15 (1111)
+          <div class="callout analogy">
+            <div class="callout-title">Ideia principal</div>
+            <p>Cada casa binária tem um <strong>peso</strong> (potência de 2: <code>128, 64, 32, 16, 8, 4, 2, 1</code>). Se o bit for <code>1</code>, você soma aquele peso; se for <code>0</code>, ignora. Já o <strong>Hexadecimal</strong> apenas agrupa <strong>4 bits de cada vez</strong> para encurtar o número.</p>
+          </div>
+
+          <!-- Exemplo 1.1A: Binário -> Decimal -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge cyan">Exemplo 1 · Binário → Decimal</span>
+              <h4 class="example-title">Converter <code>1101_0110₂</code> (sem sinal) para Decimal</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Escreva os pesos de 2ⁿ em cima de cada bit (da direita para a esquerda)</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes has-gap">
+                      <div class="bit-box on"><span class="bit-weight">128</span><span class="bit-val">1</span><span class="bit-sub">+128</span></div>
+                      <div class="bit-box on"><span class="bit-weight">64</span><span class="bit-val">1</span><span class="bit-sub">+64</span></div>
+                      <div class="bit-box"><span class="bit-weight">32</span><span class="bit-val">0</span><span class="bit-sub">—</span></div>
+                      <div class="bit-box on"><span class="bit-weight">16</span><span class="bit-val">1</span><span class="bit-sub">+16</span></div>
+                      <div class="bit-box"><span class="bit-weight">8</span><span class="bit-val">0</span><span class="bit-sub">—</span></div>
+                      <div class="bit-box on"><span class="bit-weight">4</span><span class="bit-val">1</span><span class="bit-sub">+4</span></div>
+                      <div class="bit-box on"><span class="bit-weight">2</span><span class="bit-val">1</span><span class="bit-sub">+2</span></div>
+                      <div class="bit-box"><span class="bit-weight">1</span><span class="bit-val">0</span><span class="bit-sub">—</span></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Some apenas os pesos das caixas destacadas (bit = 1)</strong>
+                  <p><code>128 + 64 + 16 + 4 + 2 = 214</code></p>
+                  <div class="result-pill">Resultado: 1101_0110₂ = 214₁₀</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Exemplo 1.1B: Decimal -> Binário -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge">Exemplo 2 · Decimal → Binário</span>
+              <h4 class="example-title">Converter <code>13,25₁₀</code> para Binário (Inteiro + Fração)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Parte inteira (<code>13</code>): divida por 2 repetidamente e anote os restos</strong>
+                  <div class="ladder-wrap">
+                    <div class="table-wrap" style="margin:0;">
+                      <table>
+                        <thead><tr><th>Conta</th><th>Quociente</th><th>Resto (bit)</th></tr></thead>
+                        <tbody>
+                          <tr><td class="mono">13 ÷ 2</td><td class="mono">6</td><td class="mono"><strong style="color:var(--accent-hover)">1</strong> (último bit)</td></tr>
+                          <tr><td class="mono">6 ÷ 2</td><td class="mono">3</td><td class="mono"><strong style="color:var(--accent-hover)">0</strong></td></tr>
+                          <tr><td class="mono">3 ÷ 2</td><td class="mono">1</td><td class="mono"><strong style="color:var(--accent-hover)">1</strong></td></tr>
+                          <tr><td class="mono">1 ÷ 2</td><td class="mono">0 (parou!)</td><td class="mono"><strong style="color:var(--accent-hover)">1</strong> (primeiro bit)</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div class="ladder-arrow-box">↑<br>LEIA OS RESTOS<br>DE BAIXO<br>PARA CIMA<br><br>13 = 1101₂</div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Parte fracionária (<code>0,25</code>): multiplique por 2 e pegue a parte inteira (de cima para baixo)</strong>
+                  <p>• <code>0,25 × 2 = 0,50</code> → parte inteira = <strong>0</strong></p>
+                  <p>• <code>0,50 × 2 = 1,00</code> → parte inteira = <strong>1</strong> (zerou a fração, parou!)</p>
+                  <div class="result-pill">Resultado: 13,25₁₀ = 1101,01₂</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Exemplo 1.1C: Binário <-> Hexadecimal -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge green">Exemplo 3 · Binário ↔ Hexadecimal</span>
+              <h4 class="example-title">Converter <code>1101_0110₂</code> para Hexadecimal (grupos de 4 bits)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Separe em blocos de 4 bits (nibbles) e converta cada bloco usando pesos 8-4-2-1</strong>
+                  <div class="nibble-diagram">
+                    <div class="nibble-group">
+                      <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">1º grupo (4 bits)</span>
+                      <div class="bit-boxes">
+                        <div class="bit-box on"><span class="bit-weight">8</span><span class="bit-val">1</span></div>
+                        <div class="bit-box on"><span class="bit-weight">4</span><span class="bit-val">1</span></div>
+                        <div class="bit-box"><span class="bit-weight">2</span><span class="bit-val">0</span></div>
+                        <div class="bit-box on"><span class="bit-weight">1</span><span class="bit-val">1</span></div>
+                      </div>
+                      <span class="mono" style="font-size:0.84rem;">8 + 4 + 1 = 13</span>
+                      <span class="nibble-arrow">↓</span>
+                      <span class="nibble-hex">D</span>
+                    </div>
+                    <div class="nibble-group">
+                      <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">2º grupo (4 bits)</span>
+                      <div class="bit-boxes">
+                        <div class="bit-box"><span class="bit-weight">8</span><span class="bit-val">0</span></div>
+                        <div class="bit-box on"><span class="bit-weight">4</span><span class="bit-val">1</span></div>
+                        <div class="bit-box on"><span class="bit-weight">2</span><span class="bit-val">1</span></div>
+                        <div class="bit-box"><span class="bit-weight">1</span><span class="bit-val">0</span></div>
+                      </div>
+                      <span class="mono" style="font-size:0.84rem;">4 + 2 = 6</span>
+                      <span class="nibble-arrow">↓</span>
+                      <span class="nibble-hex">6</span>
+                    </div>
+                  </div>
+                  <div class="result-pill">Resultado: 1101_0110₂ = 0xD6</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Decore as letras de A até F (do 10 ao 15)</strong>
+                  <p class="mono">A = 10 (1010) &nbsp;|&nbsp; B = 11 (1011) &nbsp;|&nbsp; C = 12 (1100) &nbsp;|&nbsp; D = 13 (1101) &nbsp;|&nbsp; E = 14 (1110) &nbsp;|&nbsp; F = 15 (1111)</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
-        <!-- 1.2 Inteiros com sinal -->
+        <!-- 1.2 Inteiros com sinal e Negativos em Binário -->
         <div class="topic-block">
-          <h3><span class="topic-tag">1.2</span> Inteiros com Sinal (N bits) e Complemento de 2</h3>
-          <p>Para guardar números negativos, o bit mais à esquerda (<strong>MSB</strong>) indica o sinal: <code>0</code> = positivo, <code>1</code> = negativo.</p>
+          <h3><span class="topic-tag">1.2</span> Números Negativos em Binário (Complemento de 2)</h3>
+
+          <p>Para representar positivos e negativos em <code>N</code> bits, o <strong>primeiro bit da esquerda (MSB)</strong> indica o sinal:</p>
+          <ul>
+            <li><strong>MSB = <code>0</code></strong> → número <strong>positivo</strong> (ou zero).</li>
+            <li><strong>MSB = <code>1</code></strong> → número <strong>negativo</strong>.</li>
+          </ul>
 
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Representação</th>
-                  <th>Como faz negativo</th>
-                  <th>Problema / Vantagem</th>
-                  <th>Faixa (N bits / 8 bits)</th>
+                  <th>Método</th>
+                  <th>Como cria o negativo</th>
+                  <th>Característica de Prova</th>
+                  <th>Faixa em 8 bits</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td><strong>Sinal-Magnitude</strong></td>
-                  <td>Troca só o MSB para <code>1</code></td>
-                  <td>Tem dois zeros (<code>+0</code> e <code>-0</code>) e circuito de soma complexo</td>
-                  <td class="mono">-(2<sup>N-1</sup>-1) a +(2<sup>N-1</sup>-1)<br>-127 a +127</td>
+                  <td>Troca só o 1º bit para <code>1</code></td>
+                  <td>Ruim: tem dois zeros (<code>+0</code> e <code>-0</code>)</td>
+                  <td class="mono">-127 a +127</td>
                 </tr>
                 <tr>
                   <td><strong>Complemento de 1</strong></td>
                   <td>Inverte todos os bits</td>
                   <td>Ainda tem dois zeros (<code>0000</code> e <code>1111</code>)</td>
-                  <td class="mono">-(2<sup>N-1</sup>-1) a +(2<sup>N-1</sup>-1)<br>-127 a +127</td>
+                  <td class="mono">-127 a +127</td>
                 </tr>
                 <tr>
                   <td><strong>Complemento de 2 (C2)</strong></td>
-                  <td><strong>Inverte bits + soma 1</strong></td>
-                  <td><strong>Zero único!</strong> Subtração vira soma: <code>A - B = A + (-B)</code></td>
-                  <td class="mono"><strong>-2<sup>N-1</sup> a +(2<sup>N-1</sup>-1)</strong><br><strong>-128 a +127</strong></td>
+                  <td><strong>Inverte todos os bits + soma 1</strong></td>
+                  <td><strong>Usado em toda CPU!</strong> Zero único; subtração vira soma <code>A + (-B)</code></td>
+                  <td class="mono"><strong>-128 a +127</strong><br><small>(-2<sup>N-1</sup> a +2<sup>N-1</sup>-1)</small></td>
                 </tr>
               </tbody>
             </table>
           </div>
 
-          <div class="callout tip">
-            <div class="callout-title">Atalho de Prova para Complemento de 2</div>
-            <p>Para achar <code>-X</code> em C2 rapidamente: copie todos os bits da direita para a esquerda <strong>até o primeiro <code>1</code> (inclusive)</strong>, e inverta tudo à esquerda dele. Ex.: <code>+42 = 0010_1010</code> → mantém <code>10</code> do final e inverte o resto → <code>1101_0110</code> (<code>-42</code>).</p>
+          <!-- Exemplo 1.2A: -5 em 4 bits -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge">Exemplo 1 · Negativo em 4 bits</span>
+              <h4 class="example-title">Como escrever <code>-5</code> em binário (Complemento de 2, 4 bits)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Escreva o número POSITIVO (<code>+5</code>) em 4 bits</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes">
+                      <div class="bit-box msb"><span class="bit-weight">MSB</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">4</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">2</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">1</span><span class="bit-val">1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Inverta TODOS os bits (troque <code>0</code> por <code>1</code> e <code>1</code> por <code>0</code>)</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes">
+                      <div class="bit-box msb-neg"><span class="bit-weight">MSB</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">4</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">2</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">1</span><span class="bit-val">0</span></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong class="step-heading">Some <code>+1</code> no último bit (<code>1010 + 1 = 1011</code>)</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes">
+                      <div class="bit-box msb-neg"><span class="bit-weight">-8</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">+4</span><span class="bit-val">0</span></div>
+                      <div class="bit-box green"><span class="bit-weight">+2</span><span class="bit-val">1</span></div>
+                      <div class="bit-box green"><span class="bit-weight">+1</span><span class="bit-val">1</span></div>
+                    </div>
+                  </div>
+                  <p style="margin-top:8px;"><em>Prova real usando peso negativo no MSB:</em> <code>-8 + 2 + 1 = -5</code> ✓</p>
+                  <div class="result-pill">Resultado: -5 em 4 bits = 1011₂</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Exemplo 1.2B: -42 em 8 bits -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge">Exemplo 2 · Negativo em 8 bits</span>
+              <h4 class="example-title">Como escrever <code>-42</code> em binário (Complemento de 2, 8 bits)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Escreva <code>+42</code> em 8 bits (<code>32 + 8 + 2 = 42</code>)</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes has-gap">
+                      <div class="bit-box msb"><span class="bit-weight">MSB</span><span class="bit-val">0</span></div>
+                      <div class="bit-box"><span class="bit-weight">64</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">32</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">16</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">8</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">4</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">2</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">1</span><span class="bit-val">0</span></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Inverta TODOS os 8 bits</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes has-gap">
+                      <div class="bit-box msb-neg"><span class="bit-weight">MSB</span><span class="bit-val">1</span></div>
+                      <div class="bit-box on"><span class="bit-weight">64</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">32</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">16</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">8</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">4</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">2</span><span class="bit-val">0</span></div>
+                      <div class="bit-box on"><span class="bit-weight">1</span><span class="bit-val">1</span></div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong class="step-heading">Some <code>+1</code> (o final <code>...0101 + 1</code> vira <code>...0110</code>)</strong>
+                  <div class="bit-diagram-wrap">
+                    <div class="bit-boxes has-gap">
+                      <div class="bit-box msb-neg"><span class="bit-weight">-128</span><span class="bit-val">1</span></div>
+                      <div class="bit-box green"><span class="bit-weight">64</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">32</span><span class="bit-val">0</span></div>
+                      <div class="bit-box green"><span class="bit-weight">16</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">8</span><span class="bit-val">0</span></div>
+                      <div class="bit-box green"><span class="bit-weight">4</span><span class="bit-val">1</span></div>
+                      <div class="bit-box green"><span class="bit-weight">2</span><span class="bit-val">1</span></div>
+                      <div class="bit-box"><span class="bit-weight">1</span><span class="bit-val">0</span></div>
+                    </div>
+                  </div>
+                  <div class="result-pill">Resultado: -42 em 8 bits = 1101_0110₂ (0xD6)</div>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <!-- Exemplo 1.2C: Volta (binário negativo -> decimal) -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge cyan">Exemplo 3 · Fazendo a Volta</span>
+              <h4 class="example-title">Que número decimal é <code>1111_1001₂</code> em Complemento de 2 (8 bits)?</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Olhe o 1º bit (MSB)</strong>
+                  <p>O primeiro bit é <code>1</code> → então já sabemos que o número é <strong>NEGATIVO</strong>!</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Aplique o mesmo processo (inverte tudo + soma 1) para descobrir o módulo</strong>
+                  <p>• Inverte <code>1111_1001</code> → <code>0000_0110</code></p>
+                  <p>• Soma <code>+1</code> → <code>0000_0111</code> (= <code>4 + 2 + 1 = 7</code>)</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong class="step-heading">Coloque o sinal de menos na frente</strong>
+                  <div class="result-pill">Resultado: 1111_1001₂ = -7₁₀</div>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
-        <!-- 1.3 Overflow -->
+        <!-- 1.3 Overflow e Somas em Grade Visual -->
         <div class="topic-block">
-          <h3><span class="topic-tag">1.3</span> Regra de Ouro do Overflow (e Conta Passo a Passo)</h3>
+          <h3><span class="topic-tag">1.3</span> Subtração em C2 e Regra Visual do Overflow</h3>
+
           <div class="callout warning">
-            <div class="callout-title">Pegadinha Clássica de Prova</div>
-            <p><strong>Overflow NÃO é ter carry-out igual a 1!</strong> Em Complemento de 2, o <em>carry-out</em> final é <strong>descartado</strong>. O <strong>Overflow</strong> ocorre <strong>APENAS</strong> quando somamos dois números de <strong>mesmo sinal</strong> e o resultado sai com <strong>sinal trocado</strong>: <code>(+) + (+) = (−)</code> ou <code>(−) + (−) = (+)</code>. Soma de sinais opostos <strong>NUNCA</strong> gera overflow!</p>
+            <div class="callout-title">Regra Única para Decorar sobre Overflow</div>
+            <ul>
+              <li><strong>Carry-out (o "vai-um" que sobra fora dos N bits) NÃO é overflow!</strong> Em Complemento de 2, o carry-out é simplesmente <strong>descartado</strong>.</li>
+              <li><strong>Overflow</strong> acontece <strong>SOMENTE</strong> quando você soma dois números do <strong>MESMO SINAL</strong> e o resultado sai com <strong>SINAL TROCADO</strong>: <code>(+) + (+) = (−)</code> ou <code>(−) + (−) = (+)</code>.</li>
+              <li>Soma de <strong>sinais opostos</strong> (um positivo + um negativo) <strong>NUNCA</strong> dá overflow!</li>
+            </ul>
           </div>
 
-          <div class="math-box">
-<strong>Exemplo 1 (Sem Overflow):</strong> 35 + (-42) em 8 bits (C2)
-  +35 = 0010_0011  (MSB = 0, positivo)
-  +42 = 0010_1010  → inverte: 1101_0101 → +1 → <span class="hl-amber">1101_0110</span> (-42, MSB = 1)
+          <!-- Exemplo 1.3A: 35 + (-42) SEM OVERFLOW -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge green">Exemplo 1 · Sem Overflow</span>
+              <h4 class="example-title">Subtração <code>35 - 42</code> calculada como <code>35 + (-42)</code> em 8 bits</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Alinhe os bits de <code>+35</code> e <code>-42</code> e some coluna por coluna (da direita para a esquerda)</strong>
+                  <div class="visual-sum-wrap">
+                    <table class="visual-sum-table">
+                      <tr>
+                        <td class="sum-label">Carries (vai-um)</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">1</td>
+                        <td class="sum-cell carry">1</td>
+                        <td class="sum-cell carry"></td>
+                      </tr>
+                      <tr>
+                        <td class="sum-label"><strong>+35</strong> (positivo)</td>
+                        <td></td>
+                        <td class="sum-cell msb">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">1</td>
+                      </tr>
+                      <tr>
+                        <td class="sum-label"><strong>+ (-42)</strong> (negativo)</td>
+                        <td></td>
+                        <td class="sum-cell msb">1</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                      </tr>
+                      <tr class="sum-divider"><td colspan="10"></td></tr>
+                      <tr>
+                        <td class="sum-label"><strong>Soma = -7</strong></td>
+                        <td class="sum-cell discard" title="Carry-out descartado">0</td>
+                        <td class="sum-cell res">1</td>
+                        <td class="sum-cell res">1</td>
+                        <td class="sum-cell res">1</td>
+                        <td class="sum-cell res">1</td>
+                        <td class="sum-cell res">1</td>
+                        <td class="sum-cell res">0</td>
+                        <td class="sum-cell res">0</td>
+                        <td class="sum-cell res">1</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Verifique se houve Overflow</strong>
+                  <p>Os operandos tinham <strong>sinais opostos</strong> (<code>MSB=0</code> e <code>MSB=1</code>) → <strong>SEM OVERFLOW</strong>! E já conferimos acima que <code>1111_1001₂ = -7</code> ✓.</p>
+                  <div class="result-pill">Resultado válido: 1111_1001₂ = -7₁₀</div>
+                </div>
+              </li>
+            </ol>
+          </div>
 
-    0010_0011  (+35)
-  + 1101_0110  (-42)
-  -----------
-  0 1111_1001  (carry-out = 0; sinais opostos → <span class="hl-green">SEM OVERFLOW</span>)
-
-  Conferindo 1111_1001: MSB=1 (negativo) → inverte 0000_0110 + 1 = 0000_0111 (7) → <span class="hl-green">-7</span> ✓
-
-<strong>Exemplo 2 (Com Overflow):</strong> (+100) + (+50) em 8 bits (faixa máx. +127)
-    0110_0100  (+100, MSB = 0)
-  + 0011_0010  (+50,  MSB = 0)
-  -----------
-  0 1001_0110  (MSB virou 1 = -106! Dois positivos geraram negativo → <span class="hl-red">OVERFLOW!</span>)
+          <!-- Exemplo 1.3B: (+100) + (+50) COM OVERFLOW -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge red">Exemplo 2 · Com Overflow!</span>
+              <h4 class="example-title">Soma <code>(+100) + (+50)</code> em 8 bits (limite máximo é +127)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Faça a soma bit a bit e repare no 1º bit (MSB)</strong>
+                  <div class="visual-sum-wrap">
+                    <table class="visual-sum-table">
+                      <tr>
+                        <td class="sum-label">Carries (vai-um)</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">1</td>
+                        <td class="sum-cell carry">1</td>
+                        <td class="sum-cell carry">1</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry">0</td>
+                        <td class="sum-cell carry"></td>
+                      </tr>
+                      <tr>
+                        <td class="sum-label"><strong>+100</strong> (MSB = 0)</td>
+                        <td></td>
+                        <td class="sum-cell msb">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                      </tr>
+                      <tr>
+                        <td class="sum-label"><strong>+ (+50)</strong> (MSB = 0)</td>
+                        <td></td>
+                        <td class="sum-cell msb">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                      </tr>
+                      <tr class="sum-divider"><td colspan="10"></td></tr>
+                      <tr>
+                        <td class="sum-label"><strong>Soma = -106 !</strong></td>
+                        <td class="sum-cell discard">0</td>
+                        <td class="sum-cell msb-err">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">1</td>
+                        <td class="sum-cell">0</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Diagnóstico do Erro</strong>
+                  <p>Somamos dois números <strong>positivos</strong> (<code>MSB = 0</code>), mas o resultado saiu <strong>negativo</strong> (<code>MSB = 1</code>, que vale <code>-106</code>), pois <code>+150</code> não cabe no limite de <code>+127</code>.</p>
+                  <div class="result-pill error">OVERFLOW DETECTADO! Resultado inválido em 8 bits.</div>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
         <!-- 1.4 IEEE 754 e Texto -->
         <div class="topic-block">
           <h3><span class="topic-tag">1.4</span> Ponto Flutuante IEEE 754 (32 bits) e Texto (ASCII vs. UTF-8)</h3>
-          <p>Funciona como notação científica em binário: <strong>(-1)<sup>S</sup> × 1,M × 2<sup>(E - 127)</sup></strong>. O <code>1,</code> antes da mantissa é <strong>implícito</strong> (não é armazenado, economizando 1 bit de precisão).</p>
+
+          <p>É a <strong>notação científica em binário</strong>: <strong>(-1)<sup>S</sup> × 1,M × 2<sup>(E - 127)</sup></strong>. Os 32 bits são divididos em 3 caixas fixas:</p>
 
           <div class="ieee-strip">
-            <div class="ieee-part sign"><small>Sinal S (1 bit)</small><strong>1</strong></div>
-            <div class="ieee-part exp"><small>Expoente E = exp + 127 (8 bits)</small><strong>10000010</strong></div>
-            <div class="ieee-part mant"><small>Mantissa M (23 bits após "1,")</small><strong>10101000000000000000000</strong></div>
+            <div class="ieee-part sign"><small>1. Sinal S (1 bit)</small><strong>0 = + &nbsp;|&nbsp; 1 = -</strong></div>
+            <div class="ieee-part exp"><small>2. Expoente E (8 bits)</small><strong>exp_real + 127</strong></div>
+            <div class="ieee-part mant"><small>3. Mantissa M (23 bits)</small><strong>bits depois do "1," (o "1," é implícito)</strong></div>
           </div>
 
-          <div class="math-box">
-<strong>Exemplo Resolvido: -13,25 em IEEE 754 (32 bits)</strong>
-1. Sinal negativo → <span class="hl-red">S = 1</span>
-2. Converter módulo para binário:
-   • Parte inteira: 13 = 8 + 4 + 1 = <span class="hl-cyan">1101₂</span>
-   • Parte fracionária: 0,25 × 2 = 0,5 (0) → 0,5 × 2 = 1,0 (1) → <span class="hl-cyan">0,01₂</span>
-   • Juntando: 13,25 = <span class="hl-cyan">1101,01₂</span>
-3. Normalizar (deixar 1 dígito "1" antes da vírgula):
-   1101,01₂ = 1,10101₂ × 2<span class="hl-amber">³</span>  (vírgula andou 3 casas à esquerda → expoente real = +3)
-4. Somar o bias (127): E = 3 + 127 = 130 = <span class="hl-amber">1000_0010₂</span>
-5. Mantissa (23 bits depois de "1,"): <span class="hl-cyan">10101</span> + dezoito zeros
-6. Hexadecimal (4 em 4 bits): 1100 0001 0101 0100 0000 0000 0000 0000 = <span class="hl-green">0xC1540000</span>
+          <!-- Exemplo IEEE 754 em 5 passos -->
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge cyan">Exemplo Resolvido · IEEE 754</span>
+              <h4 class="example-title">Representar <code>-13,25</code> em 32 bits (Passo a Passo)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Bit de Sinal (S)</strong>
+                  <p>O número é negativo (<code>-13,25</code>) → <code>S = 1</code>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Converta o módulo (<code>13,25</code>) para binário</strong>
+                  <p>Como já fizemos no Exemplo 2 do tópico 1.1: <code>13 = 1101₂</code> e <code>0,25 = 0,01₂</code> → <code>1101,01₂</code>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong class="step-heading">Normalize (deixe apenas um dígito "1" antes da vírgula)</strong>
+                  <p>Ande a vírgula <strong>3 casas para a esquerda</strong>: <code>1101,01₂ = 1,10101₂ × 2³</code> → expoente real = <strong>3</strong>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">4</span>
+                <div class="step-body">
+                  <strong class="step-heading">Calcule o Expoente com bias (<code>+127</code>) e preencha a Mantissa</strong>
+                  <p>• <strong>Expoente E:</strong> <code>3 + 127 = 130</code> → em 8 bits: <code>10000010</code> (<code>128 + 2</code>).</p>
+                  <p>• <strong>Mantissa M:</strong> copie o que veio depois de <code>1,</code> (<code>10101</code>) e complete com zeros até dar 23 bits.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">5</span>
+                <div class="step-body">
+                  <strong class="step-heading">Junte os 3 campos e agrupe de 4 em 4 bits para Hexadecimal</strong>
+                  <div class="ieee-strip">
+                    <div class="ieee-part sign"><small>S (1b)</small><strong>1</strong></div>
+                    <div class="ieee-part exp"><small>E = 130 (8b)</small><strong>10000010</strong></div>
+                    <div class="ieee-part mant"><small>M (23b)</small><strong>10101000000000000000000</strong></div>
+                  </div>
+                  <p class="mono" style="margin-top:8px;">1100 (C) · 0001 (1) · 0101 (5) · 0100 (4) · 0000 (0) · 0000 (0) · 0000 (0) · 0000 (0)</p>
+                  <div class="result-pill">Resultado: -13,25 = 0xC1540000</div>
+                </div>
+              </li>
+            </ol>
           </div>
 
           <div class="compare-grid">
             <div class="compare-box">
               <h4>ASCII (7 ou 8 bits)</h4>
-              <p>Padrão original de <strong>7 bits</strong> (128 caracteres: inglês, números e controle; ex.: <code>'A' = 65 = 0x41</code>, <code>'0' = 48 = 0x30</code>). Versões estendidas usam 8 bits (256 símbolos), sem cobrir todos os idiomas.</p>
+              <p>Padrão de <strong>7 bits</strong> (128 caracteres: letras sem acento, dígitos e controle; ex.: <code>'A' = 65</code>, <code>'0' = 48</code>). A versão estendida usa 8 bits (256 símbolos).</p>
             </div>
             <div class="compare-box">
               <h4>UTF-8 (1 a 4 bytes)</h4>
-              <p>Codificação de largura variável do Unicode. Usa <strong>1 byte</strong> para caracteres ASCII (100% retrocompatível), <strong>2 bytes</strong> para acentos latinos (<code>á, ç</code>), e até <strong>4 bytes</strong> para emojis e ideogramas.</p>
+              <p>Largura variável do Unicode: usa <strong>1 byte</strong> para ASCII (retrocompatível), <strong>2 bytes</strong> para acentos (<code>á, ç</code>) e até <strong>4 bytes</strong> para emojis.</p>
             </div>
           </div>
         </div>
@@ -494,14 +937,35 @@ Tabela de ouro (decore A–F):  A=10 (1010) | B=11 (1011) | C=12 (1100) | D=13 (
             <li><strong>Barramento de Dados (bidirecional):</strong> define quantos bits trafegam por vez (largura da palavra/transferência).</li>
             <li><strong>Barramento de Controle:</strong> sinais de comando e sincronização (<code>Read</code>, <code>Write</code>, <code>Clock</code>, <code>Interrupt</code>, <code>Reset</code>).</li>
           </ul>
-          <div class="math-box">
-<strong>Fórmula de prova:</strong>  Capacidade = 2<sup>(bits de endereço)</sup> × (tamanho de cada endereço em bytes)
-
-<strong>Exemplo clássico:</strong> 16 bits de endereço e 8 bits de dados (1 byte por endereço)
-• Posições = 2¹⁶ = 65.536 = 64 × 1024 = <span class="hl-cyan">64 K posições</span>
-• Capacidade = 64 K × 1 byte = <span class="hl-green">64 KB</span>
-
-<em>Decore potências de 2:</em> 2¹⁰ = 1 K | 2²⁰ = 1 M | 2³⁰ = 1 G | 2¹⁶ = 64 K | 2³² = 4 G
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge cyan">Exemplo Resolvido · Capacidade de Memória</span>
+              <h4 class="example-title">CPU com <code>16 bits</code> de endereço e <code>8 bits</code> de dados (1 byte por endereço)</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Calcule quantas posições existem usando o barramento de endereços (<code>2ᵏ</code>)</strong>
+                  <p>Com <code>k = 16</code> fios de endereço: <code>2¹⁶ = 65.536</code> posições = <strong>64 K posições</strong>.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Multiplique pelo tamanho guardado em cada posição (barramento de dados)</strong>
+                  <p>Cada posição guarda <code>8 bits = 1 byte</code> → <code>64 K × 1 byte = 64 KB</code>.</p>
+                  <div class="result-pill">Capacidade Máxima: 64 KB</div>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">3</span>
+                <div class="step-body">
+                  <strong class="step-heading">Tabela rápida de potências de 2 para a prova</strong>
+                  <p class="mono">2¹⁰ = 1 K &nbsp;|&nbsp; 2¹⁶ = 64 K &nbsp;|&nbsp; 2²⁰ = 1 M &nbsp;|&nbsp; 2³⁰ = 1 G &nbsp;|&nbsp; 2³² = 4 G</p>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 
@@ -656,21 +1120,75 @@ Tabela de ouro (decore A–F):  A=10 (1010) | B=11 (1011) | C=12 (1100) | D=13 (
             <p>Em vez de soldar portas AND/OR físicas dentro do FPGA, o chip guarda a <strong>tabela-verdade inteira pronta</strong> numa mini-memória RAM. As entradas do seu circuito funcionam como o "endereço" que lê a resposta certa instantaneamente! Uma <strong>LUT de k entradas</strong> tem <strong>2<sup>k</sup> linhas</strong> de 1 bit.</p>
           </div>
 
-          <div class="math-box">
-<strong>Exemplo prático:</strong> Implementando <code>F = (A &amp; B) | C</code> numa LUT-3 (2³ = 8 bits de SRAM)
+          <div class="svg-diagram">
+            <svg width="640" height="170" viewBox="0 0 640 170" role="img" aria-label="Diagrama da LUT-3 conectada ao Flip-Flop e Switch Matrix">
+              <!-- Entradas -->
+              <text x="16" y="45" fill="#9fb0c3" font-family="monospace" font-size="13" font-weight="700">A</text>
+              <line x1="34" y1="40" x2="105" y2="40" stroke="#38bdf8" stroke-width="2"/>
+              <text x="16" y="88" fill="#9fb0c3" font-family="monospace" font-size="13" font-weight="700">B</text>
+              <line x1="34" y1="83" x2="105" y2="83" stroke="#38bdf8" stroke-width="2"/>
+              <text x="16" y="131" fill="#9fb0c3" font-family="monospace" font-size="13" font-weight="700">C</text>
+              <line x1="34" y1="126" x2="105" y2="126" stroke="#38bdf8" stroke-width="2"/>
+              <!-- Caixa LUT -->
+              <rect x="105" y="20" width="165" height="128" rx="10" fill="#151d28" stroke="#f59e0b" stroke-width="2"/>
+              <text x="187" y="54" text-anchor="middle" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="700">LUT-3 (SRAM)</text>
+              <text x="187" y="78" text-anchor="middle" fill="#e6edf3" font-family="sans-serif" font-size="12">2³ = 8 linhas de 1 bit</text>
+              <text x="187" y="102" text-anchor="middle" fill="#9fb0c3" font-family="monospace" font-size="11">Guarda a tabela-verdade</text>
+              <text x="187" y="124" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12" font-weight="700">[0,1,0,1,0,1,1,1]</text>
+              <!-- Seta LUT -> FF/MUX -->
+              <line x1="270" y1="84" x2="325" y2="84" stroke="#10b981" stroke-width="2.5"/>
+              <polygon points="325,79 335,84 325,89" fill="#10b981"/>
+              <!-- Caixa Flip-Flop opcional -->
+              <rect x="335" y="42" width="115" height="84" rx="10" fill="#151d28" stroke="#38bdf8" stroke-width="1.8"/>
+              <text x="392" y="74" text-anchor="middle" fill="#7dd3fc" font-family="monospace" font-size="12" font-weight="700">Flip-Flop</text>
+              <text x="392" y="96" text-anchor="middle" fill="#9fb0c3" font-family="sans-serif" font-size="11">(opcional / clk)</text>
+              <!-- Seta FF -> Switch Matrix -->
+              <line x1="450" y1="84" x2="495" y2="84" stroke="#f59e0b" stroke-width="2.5"/>
+              <polygon points="495,79 505,84 495,89" fill="#f59e0b"/>
+              <!-- Switch Matrix -->
+              <rect x="505" y="28" width="120" height="112" rx="10" fill="#151d28" stroke="#10b981" stroke-width="2"/>
+              <text x="565" y="70" text-anchor="middle" fill="#34d399" font-family="monospace" font-size="12" font-weight="700">Switch Matrix</text>
+              <text x="565" y="92" text-anchor="middle" fill="#9fb0c3" font-family="sans-serif" font-size="11">Roteia sinais</text>
+              <text x="565" y="110" text-anchor="middle" fill="#9fb0c3" font-family="sans-serif" font-size="11">para outros CLBs</text>
+              <text x="565" y="128" text-anchor="middle" fill="#9fb0c3" font-family="sans-serif" font-size="11">e pinos (IOBs)</text>
+            </svg>
+          </div>
 
-  Endereço (A B C) │ Valor gravado na SRAM da LUT
-  ─────────────────┼─────────────────────────────
-       0 0 0       │  0
-       0 0 1       │  <span class="hl-green">1</span>
-       0 1 0       │  0
-       0 1 1       │  <span class="hl-green">1</span>
-       1 0 0       │  0
-       1 0 1       │  <span class="hl-green">1</span>
-       1 1 0       │  <span class="hl-green">1</span>
-       1 1 1       │  <span class="hl-green">1</span>
-
-→ A <strong>Switch Matrix</strong> (matriz de chaves programáveis) faz as conexões ("fios virtuais") ligando a saída desta LUT à entrada da próxima LUT, ao Flip-Flop do CLB ou aos pinos externos (IOBs).
+          <div class="example-card">
+            <div class="example-head">
+              <span class="example-badge green">Exemplo Prático · Preenchendo uma LUT-3</span>
+              <h4 class="example-title">Implementar <code>F = (A &amp; B) | C</code> numa LUT de 3 entradas</h4>
+            </div>
+            <ol class="step-list">
+              <li>
+                <span class="step-num">1</span>
+                <div class="step-body">
+                  <strong class="step-heading">Calcule o tamanho da memória: <code>2³ = 8 bits</code> (8 linhas)</strong>
+                  <p>Cada combinação de <code>A, B, C</code> (de <code>000</code> até <code>111</code>) é um endereço da LUT.</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-num">2</span>
+                <div class="step-body">
+                  <strong class="step-heading">Monte a tabela-verdade e grave a coluna de saída F na SRAM da LUT</strong>
+                  <div class="table-wrap" style="margin-bottom:0;">
+                    <table>
+                      <thead><tr><th>Endereço (A B C)</th><th>A &amp; B</th><th>Saída F = (A &amp; B) | C (gravada na LUT)</th></tr></thead>
+                      <tbody>
+                        <tr><td class="mono">0 0 0</td><td class="mono">0</td><td class="mono">0</td></tr>
+                        <tr><td class="mono">0 0 1</td><td class="mono">0</td><td class="mono"><strong style="color:#34d399;">1</strong></td></tr>
+                        <tr><td class="mono">0 1 0</td><td class="mono">0</td><td class="mono">0</td></tr>
+                        <tr><td class="mono">0 1 1</td><td class="mono">0</td><td class="mono"><strong style="color:#34d399;">1</strong></td></tr>
+                        <tr><td class="mono">1 0 0</td><td class="mono">0</td><td class="mono">0</td></tr>
+                        <tr><td class="mono">1 0 1</td><td class="mono">0</td><td class="mono"><strong style="color:#34d399;">1</strong></td></tr>
+                        <tr><td class="mono">1 1 0</td><td class="mono">1</td><td class="mono"><strong style="color:#34d399;">1</strong></td></tr>
+                        <tr><td class="mono">1 1 1</td><td class="mono">1</td><td class="mono"><strong style="color:#34d399;">1</strong></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </li>
+            </ol>
           </div>
         </div>
 

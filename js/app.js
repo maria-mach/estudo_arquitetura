@@ -340,13 +340,50 @@
       const msbS = Number(binSum[0]);
       const overflow = (msbA === msbB) && (msbS !== msbA);
 
-      const pad = ' '.repeat(2);
-      sumTable.innerHTML =
-        `Carries:  <span class="hl-cyan">${carryOut}</span> ${formatGrouped(carryLine)}\n` +
-        `A (${String(valA).padStart(4)}): ${pad}${formatGrouped(binA)}  (${toHex(valA)})\n` +
-        `B (${String(valB).padStart(4)}): ${pad}${formatGrouped(binB)}  (${toHex(valB)})\n` +
-        `          ${'-'.repeat(bits === 8 ? 11 : 6)}\n` +
-        `Soma:     <span class="hl-amber">${carryOut}</span> <span class="${overflow ? 'hl-red' : 'hl-green'}">${formatGrouped(binSum)}</span>  → ${toHex(signedSum)} (C2 = ${signedSum >= 0 ? '+' : ''}${signedSum})`;
+      const carryCells = carries
+        .slice(0, bits)
+        .map((c) => `<td class="sum-cell carry">${c}</td>`)
+        .join('');
+      const aCells = binA
+        .split('')
+        .map((b, i) => `<td class="sum-cell${i === 0 ? ' msb' : ''}">${b}</td>`)
+        .join('');
+      const bCells = binB
+        .split('')
+        .map((b, i) => `<td class="sum-cell${i === 0 ? ' msb' : ''}">${b}</td>`)
+        .join('');
+      const sCells = binSum
+        .split('')
+        .map((b, i) => `<td class="sum-cell ${i === 0 && overflow ? 'msb-err' : 'res'}">${b}</td>`)
+        .join('');
+
+      sumTable.innerHTML = `
+        <div class="visual-sum-wrap" style="margin:0;">
+          <table class="visual-sum-table">
+            <tr>
+              <td class="sum-label">Carries (vai-um)</td>
+              <td class="sum-cell carry">${carryOut}</td>
+              ${carryCells}
+            </tr>
+            <tr>
+              <td class="sum-label"><strong>A = ${valA >= 0 ? '+' : ''}${valA}</strong> (${toHex(valA)})</td>
+              <td></td>
+              ${aCells}
+            </tr>
+            <tr>
+              <td class="sum-label"><strong>+ B = ${valB >= 0 ? '+' : ''}${valB}</strong> (${toHex(valB)})</td>
+              <td></td>
+              ${bCells}
+            </tr>
+            <tr class="sum-divider"><td colspan="${bits + 2}"></td></tr>
+            <tr>
+              <td class="sum-label"><strong>Soma = ${signedSum >= 0 ? '+' : ''}${signedSum}</strong> (${toHex(signedSum)})</td>
+              <td class="sum-cell discard" title="Carry-out descartado em C2">${carryOut}</td>
+              ${sCells}
+            </tr>
+          </table>
+        </div>
+      `;
 
       if (overflow) {
         overflowBox.className = 'status-banner overflow';
@@ -359,7 +396,7 @@
         overflowBox.innerHTML = `<strong>SEM OVERFLOW (Resultado Válido = ${signedSum >= 0 ? '+' : ''}${signedSum}).</strong> ${reason} ${carryOut ? 'O carry-out (1) é descartado em Complemento de 2.' : ''}`;
       }
 
-      stepBox.innerHTML = `<div>${explainNegative('A', valA)}</div><div>${explainNegative('B', valB)}</div>`;
+      stepBox.innerHTML = `<div style="margin-bottom:6px;">• ${explainNegative('A', valA)}</div><div>• ${explainNegative('B', valB)}</div>`;
     }
 
     inputA.addEventListener('input', () => {
