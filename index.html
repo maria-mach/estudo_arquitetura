@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curso Intensivo de Véspera de Prova de Arquitetura de Computadores, Lógica Digital, Verilog e Placa FPGA DE1-SoC (Cyclone V).">
+  <title>Intensivo de Arquitetura, Verilog &amp; DE1-SoC — Guia de Véspera de Prova</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0f14'/%3E%3Crect x='4' y='4' width='24' height='24' rx='4' fill='%23f59e0b'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='11' font-weight='bold' fill='%230b0f14'%3E01%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Header Fixo -->
+  <header class="site-header">
+    <div class="header-left">
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Abrir menu lateral">☰</button>
+      <a class="brand" href="#inicio">
+        <span class="brand-mark" aria-hidden="true">FPGA</span>
+        <span>Arquitetura &amp; DE1-SoC</span>
+      </a>
+    </div>
+
+    <nav class="site-nav" aria-label="Navegação principal">
+      <a href="#programa">Programa</a>
+      <a href="#lab-c2">Lab C2</a>
+      <a href="#lab-bughunter">Caça-Erros</a>
+      <a href="#lab-hex0">Simulador HEX0</a>
+      <a class="nav-cta" href="#simulado">Simulado Final</a>
+    </nav>
+
+    <div class="header-progress" title="Progresso salvo neste navegador">
+      <div class="header-progress-bar" aria-hidden="true">
+        <div class="header-progress-fill" id="header-progress-fill"></div>
+      </div>
+      <span id="header-progress-text">0%</span>
+    </div>
+  </header>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="app-shell">
+    <!-- Sidebar de Navegação -->
+    <aside class="sidebar" id="sidebar" aria-label="Módulos do curso">
+      <div class="sidebar-group">
+        <div class="sidebar-label">Visão Geral</div>
+        <ul class="sidebar-links">
+          <li><a class="sidebar-link active" href="#inicio"><span><span class="sidebar-num">00</span> Início &amp; Roteiro</span></a></li>
+          <li><a class="sidebar-link" href="#programa"><span><span class="sidebar-num">MAP</span> Mapa dos Módulos</span></a></li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Módulos da Prova</div>
+        <ul class="sidebar-links">
+          <li>
+            <a class="sidebar-link" href="#modulo-1" data-progress-key="m1">
+              <span><span class="sidebar-num">M1</span> Bases, C2 e IEEE 754</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="#modulo-2" data-progress-key="m2">
+              <span><span class="sidebar-num">M2</span> CPU, Memória e Pipeline</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="#modulo-3" data-progress-key="m3">
+              <span><span class="sidebar-num">M3</span> Lógica Digital, FPGA e LUTs</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="#modulo-4" data-progress-key="m4">
+              <span><span class="sidebar-num">M4</span> Verilog e Caça-Erros</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-link" href="#modulo-5" data-progress-key="m5">
+              <span><span class="sidebar-num">M5</span> Placa DE1-SoC e Fluxo</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="sidebar-group">
+        <div class="sidebar-label">Laboratórios &amp; Prova</div>
+        <ul class="sidebar-links">
+          <li><a class="sidebar-link" href="#lab-c2"><span><span class="sidebar-num">LAB</span> Calculadora C2 &amp; Overflow</span></a></li>
+          <li><a class="sidebar-link" href="#lab-bughunter"><span><span class="sidebar-num">BUG</span> Caça-Erros Verilog</span></a></li>
+          <li><a class="sidebar-link" href="#lab-hex0"><span><span class="sidebar-num">HEX</span> Simulador HEX0[6:0]</span></a></li>
+          <li>
+            <a class="sidebar-link" href="#simulado" data-progress-key="simulado">
+              <span><span class="sidebar-num">PROVA</span> Simulado Final (7 Q)</span>
+              <span class="sidebar-check" aria-hidden="true">✓</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </aside>
+
+    <!-- Conteúdo Principal -->
+    <main class="main-content">
+
+      <!-- HERO -->
+      <section class="hero" id="inicio">
+        <p class="eyebrow">Curso Intensivo de Véspera · Cyclone V (5CSEMA5F31C6)</p>
+        <h1>Arquitetura de Computadores, Verilog &amp; Placa DE1-SoC</h1>
+        <p class="hero-copy">
+          Do zero absoluto até o código sintetizável na FPGA — direto ao ponto nas contas de prova,
+          regras de síntese, pegadinhas da placa DE1-SoC e simuladores interativos para fixar hoje e gabaritar amanhã.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#modulo-1">Começar pelo Módulo 1</a>
+          <a class="btn btn-secondary" href="#simulado">Ir direto ao Simulado Final</a>
+        </div>
+        <dl class="course-facts" aria-label="Resumo do curso">
+          <div><dt>5</dt><dd>módulos essenciais</dd></div>
+          <div><dt>3</dt><dd>labs interativos</dd></div>
+          <div><dt>15</dt><dd>exercícios resolvidos</dd></div>
+          <div><dt>7</dt><dd>questões no simulado</dd></div>
+        </dl>
+      </section>
+
+      <!-- PROGRAMA E PROGRESSO -->
+      <section id="programa">
+        <div class="progress-banner" aria-live="polite">
+          <div class="progress-banner-top">
+            <strong id="home-progress-text">Seu progresso: 0 de 6 etapas concluídas (0%)</strong>
+            <button type="button" class="btn btn-ghost btn-sm" id="reset-progress-btn">Zerar progresso</button>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="home-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="module-grid">
+          <article class="module-overview-card" data-progress-key="m1">
+            <div class="module-card-head">
+              <span class="module-badge">MÓDULO 01</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>Bases, Complemento de 2 e IEEE 754</h3>
+            <p>Binário, Hex, inteiros com sinal, regra de overflow, ponto flutuante 32 bits, ASCII/UTF-8 e Lab C2.</p>
+            <a class="module-card-link" href="#modulo-1">Estudar Módulo 1 →</a>
+          </article>
+
+          <article class="module-overview-card" data-progress-key="m2">
+            <div class="module-card-head">
+              <span class="module-badge">MÓDULO 02</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>CPU, Memória, Barramentos e Pipeline</h3>
+            <p>ISA vs. Organização, Von Neumann vs. Harvard, ciclo FDE, cálculo de memória, Cache, Pipeline e RISC/CISC.</p>
+            <a class="module-card-link" href="#modulo-2">Estudar Módulo 2 →</a>
+          </article>
+
+          <article class="module-overview-card" data-progress-key="m3">
+            <div class="module-card-head">
+              <span class="module-badge">MÓDULO 03</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>Lógica Digital, Dispositivos e LUTs</h3>
+            <p>Portas lógicas, De Morgan, combinacional vs. sequencial, SPLD/CPLD/FPGA/SoC, SRAM e tabelas LUT.</p>
+            <a class="module-card-link" href="#modulo-3">Estudar Módulo 3 →</a>
+          </article>
+
+          <article class="module-overview-card" data-progress-key="m4">
+            <div class="module-card-head">
+              <span class="module-badge">MÓDULO 04</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>Verilog na Prática e Caça-Erros</h3>
+            <p>Concorrência, 3 estilos, wire vs. reg, = vs. &lt;=, Latch, FSM Moore/Mealy, 3 esqueletos e Caça-Erros.</p>
+            <a class="module-card-link" href="#modulo-4">Estudar Módulo 4 →</a>
+          </article>
+
+          <article class="module-overview-card" data-progress-key="m5">
+            <div class="module-card-head">
+              <span class="module-badge">MÓDULO 05</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>Placa DE1-SoC e Fluxo até o Chip</h3>
+            <p>RTL → Síntese → .qsf → Bitstream, CLOCK_50, KEY ativo em 0, debouncing e Simulador HEX0[6:0].</p>
+            <a class="module-card-link" href="#modulo-5">Estudar Módulo 5 →</a>
+          </article>
+
+          <article class="module-overview-card" data-progress-key="simulado">
+            <div class="module-card-head">
+              <span class="module-badge">SIMULADO</span>
+              <span class="module-status-tag">Pendente</span>
+            </div>
+            <h3>Simulado Final Completo (7 Questões)</h3>
+            <p>3 questões de Arquitetura + 3 de Verilog/FPGA + 1 Integradora (ULA completa na DE1-SoC) com gabarito.</p>
+            <a class="module-card-link" href="#simulado">Fazer Simulado →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MÓDULO 1: BASES NUMÉRICAS, COMPLEMENTO DE 2 E IEEE 754
+           ================================================================ -->
+      <section class="course-module" id="modulo-1">
+        <div class="module-header">
+          <p class="eyebrow">Módulo 01 · Unidade 1</p>
+          <h2>Bases Numéricas, Complemento de 2 e IEEE 754</h2>
+          <p class="module-lead">
+            Tudo no computador são fios ligados (<code>1</code>) ou desligados (<code>0</code>).
+            Aqui você aprende as 4 contas garantidas na prova: conversão de bases, inteiros negativos, detecção de <em>overflow</em> e ponto flutuante IEEE 754.
+          </p>
+        </div>
+
+        <!-- 1.1 Conversões -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">1.1</span> Conversões: Binário, Decimal e Hexadecimal</h3>
+          <div class="callout analogy">
+            <div class="callout-title">Analogia rápida</div>
+            <p>No decimal, cada casa vale uma potência de 10 (1, 10, 100...). No binário, cada bit vale uma potência de 2 (<code>1, 2, 4, 8, 16, 32, 64, 128</code>). Já o <strong>Hexadecimal</strong> é só um "apelido compacto": cada dígito hex substitui exatamente <strong>4 bits</strong> (1 <em>nibble</em>).</p>
+          </div>
+          <ul>
+            <li><strong>Binário → Decimal:</strong> multiplique cada bit por seu peso <code>2ⁿ</code> (da direita para a esquerda, começando em <code>2⁰ = 1</code>) e some. Para bits após a vírgula, os pesos são <code>2⁻¹ = 0,5</code>, <code>2⁻² = 0,25</code>, <code>2⁻³ = 0,125</code>.</li>
+            <li><strong>Decimal → Binário (inteiro):</strong> faça divisões sucessivas por 2 e leia os restos <strong>de baixo para cima</strong>.</li>
+            <li><strong>Decimal → Binário (fração):</strong> multiplique sucessivamente por 2 e pegue a parte inteira (<code>0</code> ou <code>1</code>) <strong>de cima para baixo</strong>.</li>
+            <li><strong>Binário ↔ Hexadecimal:</strong> agrupe os bits de 4 em 4 (da direita para a esquerda) e converta cada grupo usando <code>0–9</code> e <code>A(10)–F(15)</code>.</li>
+          </ul>
+          <div class="math-box">
+Exemplo clássico: <span class="hl-cyan">1101_0110₂</span> → Hexadecimal e Decimal (sem sinal)
+• Agrupando 4 bits: <span class="hl-amber">1101</span> (= 8+4+1 = 13 = <span class="hl-green">D</span>)  |  <span class="hl-amber">0110</span> (= 4+2 = <span class="hl-green">6</span>)  →  <span class="hl-green">0xD6</span>
+• Para Decimal: 128 + 64 + 16 + 4 + 2 = <span class="hl-green">214</span>  (ou 13×16 + 6 = 214 ✓)
+
+Tabela de ouro (decore A–F):  A=10 (1010) | B=11 (1011) | C=12 (1100) | D=13 (1101) | E=14 (1110) | F=15 (1111)
+          </div>
+        </div>
+
+        <!-- 1.2 Inteiros com sinal -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">1.2</span> Inteiros com Sinal (N bits) e Complemento de 2</h3>
+          <p>Para guardar números negativos, o bit mais à esquerda (<strong>MSB</strong>) indica o sinal: <code>0</code> = positivo, <code>1</code> = negativo.</p>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Representação</th>
+                  <th>Como faz negativo</th>
+                  <th>Problema / Vantagem</th>
+                  <th>Faixa (N bits / 8 bits)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Sinal-Magnitude</strong></td>
+                  <td>Troca só o MSB para <code>1</code></td>
+                  <td>Tem dois zeros (<code>+0</code> e <code>-0</code>) e circuito de soma complexo</td>
+                  <td class="mono">-(2<sup>N-1</sup>-1) a +(2<sup>N-1</sup>-1)<br>-127 a +127</td>
+                </tr>
+                <tr>
+                  <td><strong>Complemento de 1</strong></td>
+                  <td>Inverte todos os bits</td>
+                  <td>Ainda tem dois zeros (<code>0000</code> e <code>1111</code>)</td>
+                  <td class="mono">-(2<sup>N-1</sup>-1) a +(2<sup>N-1</sup>-1)<br>-127 a +127</td>
+                </tr>
+                <tr>
+                  <td><strong>Complemento de 2 (C2)</strong></td>
+                  <td><strong>Inverte bits + soma 1</strong></td>
+                  <td><strong>Zero único!</strong> Subtração vira soma: <code>A - B = A + (-B)</code></td>
+                  <td class="mono"><strong>-2<sup>N-1</sup> a +(2<sup>N-1</sup>-1)</strong><br><strong>-128 a +127</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-title">Atalho de Prova para Complemento de 2</div>
+            <p>Para achar <code>-X</code> em C2 rapidamente: copie todos os bits da direita para a esquerda <strong>até o primeiro <code>1</code> (inclusive)</strong>, e inverta tudo à esquerda dele. Ex.: <code>+42 = 0010_1010</code> → mantém <code>10</code> do final e inverte o resto → <code>1101_0110</code> (<code>-42</code>).</p>
+          </div>
+        </div>
+
+        <!-- 1.3 Overflow -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">1.3</span> Regra de Ouro do Overflow (e Conta Passo a Passo)</h3>
+          <div class="callout warning">
+            <div class="callout-title">Pegadinha Clássica de Prova</div>
+            <p><strong>Overflow NÃO é ter carry-out igual a 1!</strong> Em Complemento de 2, o <em>carry-out</em> final é <strong>descartado</strong>. O <strong>Overflow</strong> ocorre <strong>APENAS</strong> quando somamos dois números de <strong>mesmo sinal</strong> e o resultado sai com <strong>sinal trocado</strong>: <code>(+) + (+) = (−)</code> ou <code>(−) + (−) = (+)</code>. Soma de sinais opostos <strong>NUNCA</strong> gera overflow!</p>
+          </div>
+
+          <div class="math-box">
+<strong>Exemplo 1 (Sem Overflow):</strong> 35 + (-42) em 8 bits (C2)
+  +35 = 0010_0011  (MSB = 0, positivo)
+  +42 = 0010_1010  → inverte: 1101_0101 → +1 → <span class="hl-amber">1101_0110</span> (-42, MSB = 1)
+
+    0010_0011  (+35)
+  + 1101_0110  (-42)
+  -----------
+  0 1111_1001  (carry-out = 0; sinais opostos → <span class="hl-green">SEM OVERFLOW</span>)
+
+  Conferindo 1111_1001: MSB=1 (negativo) → inverte 0000_0110 + 1 = 0000_0111 (7) → <span class="hl-green">-7</span> ✓
+
+<strong>Exemplo 2 (Com Overflow):</strong> (+100) + (+50) em 8 bits (faixa máx. +127)
+    0110_0100  (+100, MSB = 0)
+  + 0011_0010  (+50,  MSB = 0)
+  -----------
+  0 1001_0110  (MSB virou 1 = -106! Dois positivos geraram negativo → <span class="hl-red">OVERFLOW!</span>)
+          </div>
+        </div>
+
+        <!-- 1.4 IEEE 754 e Texto -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">1.4</span> Ponto Flutuante IEEE 754 (32 bits) e Texto (ASCII vs. UTF-8)</h3>
+          <p>Funciona como notação científica em binário: <strong>(-1)<sup>S</sup> × 1,M × 2<sup>(E - 127)</sup></strong>. O <code>1,</code> antes da mantissa é <strong>implícito</strong> (não é armazenado, economizando 1 bit de precisão).</p>
+
+          <div class="ieee-strip">
+            <div class="ieee-part sign"><small>Sinal S (1 bit)</small><strong>1</strong></div>
+            <div class="ieee-part exp"><small>Expoente E = exp + 127 (8 bits)</small><strong>10000010</strong></div>
+            <div class="ieee-part mant"><small>Mantissa M (23 bits após "1,")</small><strong>10101000000000000000000</strong></div>
+          </div>
+
+          <div class="math-box">
+<strong>Exemplo Resolvido: -13,25 em IEEE 754 (32 bits)</strong>
+1. Sinal negativo → <span class="hl-red">S = 1</span>
+2. Converter módulo para binário:
+   • Parte inteira: 13 = 8 + 4 + 1 = <span class="hl-cyan">1101₂</span>
+   • Parte fracionária: 0,25 × 2 = 0,5 (0) → 0,5 × 2 = 1,0 (1) → <span class="hl-cyan">0,01₂</span>
+   • Juntando: 13,25 = <span class="hl-cyan">1101,01₂</span>
+3. Normalizar (deixar 1 dígito "1" antes da vírgula):
+   1101,01₂ = 1,10101₂ × 2<span class="hl-amber">³</span>  (vírgula andou 3 casas à esquerda → expoente real = +3)
+4. Somar o bias (127): E = 3 + 127 = 130 = <span class="hl-amber">1000_0010₂</span>
+5. Mantissa (23 bits depois de "1,"): <span class="hl-cyan">10101</span> + dezoito zeros
+6. Hexadecimal (4 em 4 bits): 1100 0001 0101 0100 0000 0000 0000 0000 = <span class="hl-green">0xC1540000</span>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4>ASCII (7 ou 8 bits)</h4>
+              <p>Padrão original de <strong>7 bits</strong> (128 caracteres: inglês, números e controle; ex.: <code>'A' = 65 = 0x41</code>, <code>'0' = 48 = 0x30</code>). Versões estendidas usam 8 bits (256 símbolos), sem cobrir todos os idiomas.</p>
+            </div>
+            <div class="compare-box">
+              <h4>UTF-8 (1 a 4 bytes)</h4>
+              <p>Codificação de largura variável do Unicode. Usa <strong>1 byte</strong> para caracteres ASCII (100% retrocompatível), <strong>2 bytes</strong> para acentos latinos (<code>á, ç</code>), e até <strong>4 bytes</strong> para emojis e ideogramas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LAB 1: CALCULADORA DE BASES E COMPLEMENTO DE 2 -->
+        <div class="lab-panel" id="lab-c2">
+          <div class="lab-header">
+            <div>
+              <p class="eyebrow">Laboratório Interativo 01</p>
+              <h3>Calculadora de Bases, Complemento de 2 e Overflow</h3>
+              <p id="c2-range-hint">Faixa em 8 bits (Complemento de 2): -128 até +127</p>
+            </div>
+            <div class="segmented-control" role="group" aria-label="Largura em bits">
+              <button type="button" data-c2-bits="4">4 bits</button>
+              <button type="button" class="active" data-c2-bits="8">8 bits</button>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <button type="button" class="preset-btn" data-c2-preset="8,35,-42">35 + (-42) [8b]</button>
+            <button type="button" class="preset-btn" data-c2-preset="8,100,50">100 + 50 (Overflow) [8b]</button>
+            <button type="button" class="preset-btn" data-c2-preset="8,-80,-60">-80 + (-60) (Overflow) [8b]</button>
+            <button type="button" class="preset-btn" data-c2-preset="4,7,1">7 + 1 (Overflow) [4b]</button>
+            <button type="button" class="preset-btn" data-c2-preset="4,5,-3">5 + (-3) [4b]</button>
+          </div>
+
+          <div class="calc-inputs">
+            <div class="operand-card">
+              <div class="operand-top">
+                <label for="c2-input-a">OPERANDO A (clique nos bits)</label>
+                <input type="number" id="c2-input-a" class="num-input" value="35">
+              </div>
+              <div class="bit-row" id="c2-bits-a"></div>
+              <div class="bit-meta" id="c2-meta-a"></div>
+            </div>
+
+            <div class="operand-card">
+              <div class="operand-top">
+                <label for="c2-input-b">OPERANDO B (clique nos bits)</label>
+                <input type="number" id="c2-input-b" class="num-input" value="-42">
+              </div>
+              <div class="bit-row" id="c2-bits-b"></div>
+              <div class="bit-meta" id="c2-meta-b"></div>
+            </div>
+          </div>
+
+          <div class="calc-result">
+            <div class="calc-sum-table" id="c2-sum-table"></div>
+            <div id="c2-overflow-status" class="status-banner ok"></div>
+            <div class="math-box" style="margin-top:12px;margin-bottom:0;" id="c2-steps"></div>
+          </div>
+        </div>
+
+        <!-- Exercícios M1 -->
+        <div class="exercises-box">
+          <h3>Exercícios de Fixação — Módulo 1</h3>
+          <div id="exercises-m1"></div>
+        </div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="m1">
+            <span>Marcar Módulo 1 como revisado para a prova</span>
+          </label>
+          <a class="btn btn-secondary btn-sm" href="#modulo-2">Próximo: Módulo 2 →</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MÓDULO 2: CPU, MEMÓRIA, BARRAMENTOS E PIPELINE
+           ================================================================ -->
+      <section class="course-module" id="modulo-2">
+        <div class="module-header">
+          <p class="eyebrow">Módulo 02 · Unidade 2</p>
+          <h2>CPU, Memória, Barramentos e Pipeline</h2>
+          <p class="module-lead">
+            Como o processador busca e executa instruções, como calcular capacidade de memória a partir dos fios do barramento e por que Cache e Pipeline aceleram o sistema.
+          </p>
+        </div>
+
+        <!-- 2.1 Arquitetura vs Organização & Von Neumann vs Harvard -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">2.1</span> Arquitetura (ISA) vs. Organização &amp; Von Neumann vs. Harvard</h3>
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4>Arquitetura (ISA)</h4>
+              <p>O que o <strong>programador enxerga</strong>: conjunto de instruções (<code>ADD</code>, <code>LOAD</code>), registradores visíveis, modos de endereçamento e tipos de dados. (Analogia: o volante e os pedais de um carro.)</p>
+            </div>
+            <div class="compare-box">
+              <h4>Organização</h4>
+              <p>Como o <strong>hardware implementa</strong> a ISA por baixo: largura dos barramentos, tamanho da Cache, estágios do pipeline, tecnologia do circuito. (Analogia: o motor e a transmissão.)</p>
+            </div>
+            <div class="compare-box">
+              <h4>Von Neumann</h4>
+              <p><strong>Memória e barramento únicos</strong> para dados e instruções. Mais simples e barata, porém sofre com o <strong>Gargalo de Von Neumann</strong> (CPU não busca instrução e dado ao mesmo tempo).</p>
+            </div>
+            <div class="compare-box">
+              <h4>Harvard</h4>
+              <p><strong>Memórias e barramentos separados</strong> para instruções e dados → acesso <strong>simultâneo</strong> (maior desempenho). CPUs modernas usam <em>Harvard modificada</em> (Cache L1i e L1d separadas, RAM unificada).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.2 Componentes da CPU e Ciclo FDE -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">2.2</span> Componentes da CPU e o Ciclo FDE (Fetch-Decode-Execute)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Componente</th>
+                  <th>Sigla / Função Essencial</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>ULA (ALU)</strong></td><td>Executa operações aritméticas (<code>+</code>, <code>-</code>) e lógicas (<code>AND</code>, <code>OR</code>, <code>XOR</code>, shifts) e atualiza as <strong>Flags</strong> (<code>Zero</code>, <code>Overflow</code>, <code>Carry</code>, <code>Negativo</code>).</td></tr>
+                <tr><td><strong>UC (CU)</strong></td><td>Unidade de Controle: gera sinais de controle (ler/escrever memória, escolher operação da ULA) conforme a instrução atual.</td></tr>
+                <tr><td class="mono"><strong>PC</strong></td><td><em>Program Counter</em>: guarda o <strong>endereço da próxima instrução</strong> a ser buscada na memória.</td></tr>
+                <tr><td class="mono"><strong>MAR</strong></td><td><em>Memory Address Register</em>: guarda o endereço que será enviado ao barramento de endereços.</td></tr>
+                <tr><td class="mono"><strong>MBR / MDR</strong></td><td><em>Memory Buffer / Data Register</em>: guarda o dado ou instrução recém-lido da memória (ou prestes a ser escrito).</td></tr>
+                <tr><td class="mono"><strong>IR</strong></td><td><em>Instruction Register</em>: armazena a instrução atual enquanto a UC a decodifica e executa.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-idx">1 · FETCH (BUSCA)</div>
+              <strong>Busca na Memória</strong>
+              <span><code>MAR ← PC</code>; <code>MBR ← Mem[MAR]</code>; <code>PC ← PC + 1</code>; <code>IR ← MBR</code>.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">2 · DECODE</div>
+              <strong>Decodificação</strong>
+              <span>A UC lê o <em>opcode</em> dentro do <code>IR</code>, identifica a operação e seleciona os operandos.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">3 · EXECUTE</div>
+              <strong>Execução</strong>
+              <span>A ULA calcula (ou acessa memória/desvia o <code>PC</code>), grava o resultado e atualiza as <strong>Flags</strong>.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2.3 Barramentos e Capacidade de Memória -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">2.3</span> Barramentos e Cálculo de Capacidade de Memória</h3>
+          <ul>
+            <li><strong>Barramento de Endereços (unidirecional, CPU → Memória):</strong> com <code>k</code> fios, endereça exatamente <strong>2<sup>k</sup> posições</strong>.</li>
+            <li><strong>Barramento de Dados (bidirecional):</strong> define quantos bits trafegam por vez (largura da palavra/transferência).</li>
+            <li><strong>Barramento de Controle:</strong> sinais de comando e sincronização (<code>Read</code>, <code>Write</code>, <code>Clock</code>, <code>Interrupt</code>, <code>Reset</code>).</li>
+          </ul>
+          <div class="math-box">
+<strong>Fórmula de prova:</strong>  Capacidade = 2<sup>(bits de endereço)</sup> × (tamanho de cada endereço em bytes)
+
+<strong>Exemplo clássico:</strong> 16 bits de endereço e 8 bits de dados (1 byte por endereço)
+• Posições = 2¹⁶ = 65.536 = 64 × 1024 = <span class="hl-cyan">64 K posições</span>
+• Capacidade = 64 K × 1 byte = <span class="hl-green">64 KB</span>
+
+<em>Decore potências de 2:</em> 2¹⁰ = 1 K | 2²⁰ = 1 M | 2³⁰ = 1 G | 2¹⁶ = 64 K | 2³² = 4 G
+          </div>
+        </div>
+
+        <!-- 2.4 Hierarquia, Localidade, Pipeline e RISC vs CISC -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">2.4</span> Hierarquia de Memória, Localidade, Pipeline e RISC vs. CISC</h3>
+          <p><strong>Hierarquia (do mais rápido/menor/caro ao mais lento/maior/barato):</strong><br>
+          <code>Registradores</code> → <code>Cache L1</code> → <code>Cache L2</code> → <code>Cache L3</code> → <code>Memória RAM (DRAM)</code> → <code>SSD / HD</code>.</p>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4>Localidade Temporal</h4>
+              <p>Um dado acessado agora tende a ser acessado <strong>novamente em breve</strong> (ex.: variável contadora <code>i</code> dentro de um <code>for</code>).</p>
+            </div>
+            <div class="compare-box">
+              <h4>Localidade Espacial</h4>
+              <p>Se um endereço foi acessado, os <strong>endereços vizinhos</strong> tendem a ser acessados logo depois (ex.: percorrer um array sequencial).</p>
+            </div>
+          </div>
+
+          <div class="callout analogy">
+            <div class="callout-title">Analogia do Pipeline (Linha de Montagem)</div>
+            <p>Numa lavanderia com 1 máquina de lavar e 1 secadora, lavar 1 carga de roupa continua levando 60 min (<strong>latência individual não diminui</strong>). Mas, sobrepondo etapas (enquanto a carga 1 seca, a carga 2 lava), você entrega muito mais cargas por hora — isso é aumentar o <strong>throughput (vazão)</strong>!</p>
+          </div>
+
+          <ul>
+            <li><strong>Hazards (Conflitos no Pipeline):</strong> <em>Estrutural</em> (duas instruções disputam o mesmo hardware), <em>de Dados</em> (instrução precisa de resultado que a anterior ainda não escreveu) e <em>de Controle</em> (desvios condicionais / <code>branch</code> que mudam o <code>PC</code>).</li>
+          </ul>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Característica</th>
+                  <th>RISC (ex.: ARM, RISC-V)</th>
+                  <th>CISC (ex.: x86 / x86-64)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Instruções</strong></td><td>Simples e de <strong>tamanho fixo</strong> (fácil decodificar e fazer pipeline)</td><td>Complexas e de <strong>tamanho variável</strong></td></tr>
+                <tr><td><strong>Acesso à Memória</strong></td><td><strong>Load/Store</strong> (só <code>LOAD</code> e <code>STORE</code> tocam na RAM; ULA opera só em registradores)</td><td>Instruções aritméticas podem ler/escrever direto na RAM</td></tr>
+                <tr><td><strong>Registradores</strong></td><td>Muitos registradores de uso geral</td><td>Menos registradores, mais modos de endereçamento</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="exercises-box">
+          <h3>Exercícios de Fixação — Módulo 2</h3>
+          <div id="exercises-m2"></div>
+        </div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="m2">
+            <span>Marcar Módulo 2 como revisado para a prova</span>
+          </label>
+          <a class="btn btn-secondary btn-sm" href="#modulo-3">Próximo: Módulo 3 →</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MÓDULO 3: LÓGICA DIGITAL, DISPOSITIVOS PROGRAMÁVEIS E LUTs
+           ================================================================ -->
+      <section class="course-module" id="modulo-3">
+        <div class="module-header">
+          <p class="eyebrow">Módulo 03 · UP1 e UP2.1</p>
+          <h2>Lógica Digital, Dispositivos Programáveis e LUTs</h2>
+          <p class="module-lead">
+            A ponte entre álgebra booleana e o silício de um FPGA: portas lógicas, De Morgan, circuitos combinacionais vs. sequenciais e como uma LUT implementa qualquer circuito dentro do Cyclone V.
+          </p>
+        </div>
+
+        <!-- 3.1 Portas Lógicas, De Morgan e Combinacional vs Sequencial -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">3.1</span> Portas Lógicas, De Morgan e Combinacional vs. Sequencial</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Porta</th>
+                  <th>Regra rápida</th>
+                  <th>Verilog</th>
+                  <th>A=0,B=0</th>
+                  <th>A=0,B=1</th>
+                  <th>A=1,B=0</th>
+                  <th>A=1,B=1</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>AND</strong></td><td>1 só se ambos forem 1</td><td class="mono">A &amp; B</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr>
+                <tr><td><strong>OR</strong></td><td>1 se pelo menos um for 1</td><td class="mono">A | B</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td></tr>
+                <tr><td><strong>NOT</strong></td><td>Inverte o bit (1 entrada)</td><td class="mono">~A</td><td class="mono" colspan="2">~0 = 1</td><td class="mono" colspan="2">~1 = 0</td></tr>
+                <tr><td><strong>NAND</strong></td><td>Inverso da AND (universal)</td><td class="mono">~(A &amp; B)</td><td class="mono">1</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td></tr>
+                <tr><td><strong>NOR</strong></td><td>Inverso da OR (universal)</td><td class="mono">~(A | B)</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">0</td></tr>
+                <tr><td><strong>XOR</strong></td><td>1 se entradas forem <strong>diferentes</strong></td><td class="mono">A ^ B</td><td class="mono">0</td><td class="mono">1</td><td class="mono">1</td><td class="mono">0</td></tr>
+                <tr><td><strong>XNOR</strong></td><td>1 se entradas forem <strong>iguais</strong></td><td class="mono">~(A ^ B)</td><td class="mono">1</td><td class="mono">0</td><td class="mono">0</td><td class="mono">1</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="callout tip">
+            <div class="callout-title">Identidades de De Morgan ("Quebra a barra e troca o sinal")</div>
+            <p class="mono">~(A · B) = ~A + ~B &nbsp;&nbsp;&nbsp;&nbsp; e &nbsp;&nbsp;&nbsp;&nbsp; ~(A + B) = ~A · ~B</p>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4>Circuito Combinacional</h4>
+              <p><strong>Sem memória e sem clock.</strong> A saída depende exclusivamente das entradas no instante atual. Exemplos: portas lógicas, MUX, decodificador 7 segmentos, ULA.</p>
+            </div>
+            <div class="compare-box">
+              <h4>Circuito Sequencial</h4>
+              <p><strong>Possui memória (Flip-Flops) e clock.</strong> A saída depende das entradas atuais <strong>e do estado anterior</strong>. Exemplos: registradores, contadores, máquinas de estado (FSM).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.2 SPLD, CPLD, FPGA e SoC + Tecnologias -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">3.2</span> SPLD, CPLD, FPGA, SoC e Tecnologias (SRAM, Flash, Antifusível)</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dispositivo</th>
+                  <th>Arquitetura Interna</th>
+                  <th>Uso Típico / Destaque</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>SPLD (PAL / GAL)</strong></td><td>Matriz simples AND/OR programável com poucas macrocélulas.</td><td>Lógica de cola simples (poucas dezenas de portas).</td></tr>
+                <tr><td><strong>CPLD</strong></td><td>Vários blocos <strong>LABs</strong> interligados por uma matriz central (<strong>PIA</strong>) e expansores paralelos.</td><td>Não-volátil (Flash/EEPROM), atraso previsível, liga instantaneamente.</td></tr>
+                <tr><td><strong>FPGA</strong></td><td>Grade de <strong>CLBs / LEs / ALMs</strong> (LUTs + Flip-Flops), <strong>Switch Matrix</strong> programável e blocos de I/O (<strong>IOBs</strong>).</td><td>Altíssima densidade lógica e paralelismo (ex.: família Intel Cyclone V).</td></tr>
+                <tr><td><strong>SoC FPGA</strong></td><td><strong>FPGA + Processador Hard (HPS)</strong> no mesmo chip.</td><td>Na <strong>DE1-SoC</strong>: Cyclone V <code>5CSEMA5F31C6</code> + Dual-Core <strong>ARM Cortex-A9</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <ul>
+            <li><strong>SRAM (usada no Cyclone V / DE1-SoC):</strong> <strong>volátil</strong> (perde a configuração ao desligar), reprogramável infinitas vezes, exige memória Flash externa no boot para uso autônomo.</li>
+            <li><strong>Flash:</strong> <strong>não-volátil</strong> e reprogramável (comum em CPLDs e alguns FPGAs de baixo consumo).</li>
+            <li><strong>Antifusível (Antifuse):</strong> <strong>OTP</strong> (<em>One-Time Programmable</em> — grava uma única vez), não-volátil, excelente resistência a radiação (aeroespacial/militar).</li>
+          </ul>
+        </div>
+
+        <!-- 3.3 LUTs e Switch Matrix -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">3.3</span> Como funciona uma LUT (Look-Up Table) e a Switch Matrix</h3>
+          <div class="callout analogy">
+            <div class="callout-title">Analogia da LUT</div>
+            <p>Em vez de soldar portas AND/OR físicas dentro do FPGA, o chip guarda a <strong>tabela-verdade inteira pronta</strong> numa mini-memória RAM. As entradas do seu circuito funcionam como o "endereço" que lê a resposta certa instantaneamente! Uma <strong>LUT de k entradas</strong> tem <strong>2<sup>k</sup> linhas</strong> de 1 bit.</p>
+          </div>
+
+          <div class="math-box">
+<strong>Exemplo prático:</strong> Implementando <code>F = (A &amp; B) | C</code> numa LUT-3 (2³ = 8 bits de SRAM)
+
+  Endereço (A B C) │ Valor gravado na SRAM da LUT
+  ─────────────────┼─────────────────────────────
+       0 0 0       │  0
+       0 0 1       │  <span class="hl-green">1</span>
+       0 1 0       │  0
+       0 1 1       │  <span class="hl-green">1</span>
+       1 0 0       │  0
+       1 0 1       │  <span class="hl-green">1</span>
+       1 1 0       │  <span class="hl-green">1</span>
+       1 1 1       │  <span class="hl-green">1</span>
+
+→ A <strong>Switch Matrix</strong> (matriz de chaves programáveis) faz as conexões ("fios virtuais") ligando a saída desta LUT à entrada da próxima LUT, ao Flip-Flop do CLB ou aos pinos externos (IOBs).
+          </div>
+        </div>
+
+        <div class="exercises-box">
+          <h3>Exercícios de Fixação — Módulo 3</h3>
+          <div id="exercises-m3"></div>
+        </div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="m3">
+            <span>Marcar Módulo 3 como revisado para a prova</span>
+          </label>
+          <a class="btn btn-secondary btn-sm" href="#modulo-4">Próximo: Módulo 4 →</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MÓDULO 4: VERILOG NA PRÁTICA E CAÇA-ERROS
+           ================================================================ -->
+      <section class="course-module" id="modulo-4">
+        <div class="module-header">
+          <p class="eyebrow">Módulo 04 · UP2.2 e UP3</p>
+          <h2>Verilog na Prática e Caça-Erros</h2>
+          <p class="module-lead">
+            Verilog não é um programa que roda linha por linha na CPU — é uma <strong>descrição de hardware concorrente</strong>.
+            Domine as regras de síntese, os 3 esqueletos de prova e treine no Caça-Erros.
+          </p>
+        </div>
+
+        <!-- 4.1 Hardware concorrente e 3 estilos -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">4.1</span> Hardware Concorrente e os 3 Estilos de Modelagem</h3>
+          <div class="callout analogy">
+            <div class="callout-title">Por que Verilog ≠ C / Python?</div>
+            <p>Em C, a linha 2 espera a linha 1 terminar. Em Verilog, cada <code>assign</code>, módulo instanciado e bloco <code>always</code> vira um <strong>circuito físico ligado ao mesmo tempo</strong> (em paralelo). Só dentro de um mesmo bloco <code>always</code> com <code>begin...end</code> as linhas são avaliadas em ordem.</p>
+          </div>
+          <ul>
+            <li><strong>1. Estrutural:</strong> conecta portas primitivas (<code>and u1(y, a, b);</code>) ou instancia outros módulos (como montar peças de Lego).</li>
+            <li><strong>2. Fluxo de Dados (Dataflow):</strong> descreve equações contínuas com <code>assign</code> e operador ternário <code>cond ? a : b</code>.</li>
+            <li><strong>3. Comportamental:</strong> usa blocos <code>always @(*)</code> (combinacional) e <code>always @(posedge clk)</code> (sequencial) com <code>if-else</code> e <code>case</code>.</li>
+          </ul>
+        </div>
+
+        <!-- 4.2 wire vs reg, literais e operadores -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">4.2</span> <code>wire</code> vs. <code>reg</code>, Literais e Operadores</h3>
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4><code>wire</code> (Fio físico)</h4>
+              <p>Conecta circuitos. Usado no lado esquerdo de <code>assign</code> e em saídas de módulos instanciados. <strong>Nunca</strong> pode receber atribuição dentro de <code>always</code>.</p>
+            </div>
+            <div class="compare-box">
+              <h4><code>reg</code> (Atribuído em <code>always</code>)</h4>
+              <p><strong>Pegadinha!</strong> <code>reg</code> NÃO significa automaticamente Flip-Flop:<br>
+              • Em <code>always @(posedge clk)</code> → vira <strong>Flip-Flop</strong>.<br>
+              • Em <code>always @(*)</code> → vira <strong>lógica combinacional</strong>!</p>
+            </div>
+          </div>
+
+          <ul>
+            <li><strong>Literais:</strong> <code>&lt;largura&gt;'&lt;base&gt;&lt;valor&gt;</code> → <code>4'b1010</code> (binário), <code>8'hFF</code> (hex), <code>5'd12</code> (decimal), <code>7'b100_0000</code> (underscore só facilita leitura).</li>
+            <li><strong>Bitwise (bit a bit):</strong> <code>&amp;</code>, <code>|</code>, <code>^</code>, <code>~</code> (retornam vetor do mesmo tamanho).</li>
+            <li><strong>Reduction (reduz vetor para 1 bit):</strong> <code>&amp;A</code> (AND de todos os bits), <code>|A</code> (OR de todos), <code>^A</code> (paridade XOR).</li>
+            <li><strong>Lógicos (booleano 1 bit):</strong> <code>&amp;&amp;</code>, <code>||</code>, <code>!</code> (usados em <code>if</code>).</li>
+            <li><strong>Concatenação e Replicação:</strong> <code>{a, b}</code> junta bits; <code>{4{1'b1}}</code> = <code>4'b1111</code>.</li>
+            <li><strong>Shifts:</strong> lógicos <code>&lt;&lt;</code> e <code>&gt;&gt;</code> (preenchem com 0); aritméticos <code>&lt;&lt;&lt;</code> e <code>&gt;&gt;&gt;</code> (<code>&gt;&gt;&gt;</code> preserva o bit de sinal em vetores <code>signed</code>).</li>
+          </ul>
+        </div>
+
+        <!-- 4.3 Bloqueante vs Não-Bloqueante e FSM -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">4.3</span> Bloqueante (<code>=</code>) vs. Não-Bloqueante (<code>&lt;=</code>) e FSM (Moore vs. Mealy)</h3>
+          <div class="callout warning">
+            <div class="callout-title">As 2 Regras Mais Cobradas na Prova de Verilog</div>
+            <ul>
+              <li><strong>Bloco Combinacional (<code>always @(*)</code>):</strong> use <strong><code>=</code> (bloqueante)</strong> e <strong>sempre</strong> tenha <code>else</code> / <code>default</code> (ou valor padrão no topo) para não inferir <strong>Latch</strong> indesejado!</li>
+              <li><strong>Bloco Sequencial (<code>always @(posedge clk)</code>):</strong> use <strong><code>&lt;=</code> (não-bloqueante)</strong> para que todos os Flip-Flops atualizem simultaneamente na borda do clock, sem colapsar estágios.</li>
+            </ul>
+          </div>
+
+          <div class="compare-grid">
+            <div class="compare-box">
+              <h4>FSM de Moore</h4>
+              <p>A saída depende <strong>APENAS do estado atual</strong>. Muda de forma limpa junto com o clock (sem <em>glitches</em>), mas pode precisar de mais estados.</p>
+            </div>
+            <div class="compare-box">
+              <h4>FSM de Mealy</h4>
+              <p>A saída depende do <strong>estado atual E das entradas</strong>. Reage no mesmo ciclo (mais rápida), porém ruídos nas entradas podem aparecer direto na saída.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4.4 Os 3 Esqueletos para Decorar -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">4.4</span> Os 3 Esqueletos de Verilog para Decorar Hoje</h3>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Esqueleto 1 — ULA / MUX Combinacional (always @(*) + = + default)</span>
+              <button type="button" class="copy-btn" data-copy-target>Copiar</button>
+            </div>
+            <pre><code class="language-verilog">always @(*) begin
+    case (sel)
+        2'b00:   y = a + b;
+        2'b01:   y = a - b;
+        2'b10:   y = a &amp; b;
+        2'b11:   y = a ^ b;
+        default: y = 4'd0; // OBRIGATÓRIO para não gerar Latch
+    endcase
+end</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Esqueleto 2 — Contador Síncrono com Reset Assíncrono Ativo em 0 (DE1-SoC)</span>
+              <button type="button" class="copy-btn" data-copy-target>Copiar</button>
+            </div>
+            <pre><code class="language-verilog">always @(posedge clk or negedge rst_n) begin
+    if (!rst_n)
+        cnt &lt;= 4'd0;       // Reset ativo em 0 (ex.: KEY[0])
+    else if (enable)
+        cnt &lt;= cnt + 4'd1; // Não-bloqueante (&lt;=)
+end</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Esqueleto 3 — Divisor de Frequência 50 MHz → 1 Hz (Toggle a cada 0,5 s)</span>
+              <button type="button" class="copy-btn" data-copy-target>Copiar</button>
+            </div>
+            <pre><code class="language-verilog">// 50_000_000 ciclos = 1 s  |  25_000_000 ciclos = 0,5 s (0 até 24_999_999 → 25 bits)
+reg [24:0] div_cnt;
+reg        clk_1hz;
+
+always @(posedge CLOCK_50 or negedge KEY[0]) begin
+    if (!KEY[0]) begin
+        div_cnt &lt;= 25'd0;
+        clk_1hz &lt;= 1'b0;
+    end else if (div_cnt == 25'd24_999_999) begin
+        div_cnt &lt;= 25'd0;
+        clk_1hz &lt;= ~clk_1hz; // inverte a cada 0,5 s → período completo de 1 s (1 Hz)
+    end else begin
+        div_cnt &lt;= div_cnt + 25'd1;
+    end
+end</code></pre>
+          </div>
+        </div>
+
+        <!-- LAB 3: TREINADOR DE CAÇA-ERROS EM VERILOG -->
+        <div class="lab-panel" id="lab-bughunter">
+          <div class="lab-header">
+            <div>
+              <p class="eyebrow">Laboratório Interativo 02</p>
+              <h3>Treinador de Caça-Erros em Verilog</h3>
+              <p>Identifique os 8 bugs mais cobrados em provas de Verilog e DE1-SoC.</p>
+            </div>
+            <strong class="mono" id="bug-score" style="color:var(--green);">Resolvidos: 0 / 8</strong>
+          </div>
+
+          <div class="bug-nav" id="bug-nav"></div>
+          <h4 id="bug-title" style="margin-bottom:10px;"></h4>
+
+          <div class="code-block">
+            <div class="code-header"><span>Código com Bug — Encontre o erro!</span></div>
+            <pre><code class="language-verilog" id="bug-code"></code></pre>
+          </div>
+
+          <div class="quiz-options" id="bug-options"></div>
+          <div id="bug-feedback"></div>
+        </div>
+
+        <div class="exercises-box">
+          <h3>Exercícios de Fixação — Módulo 4</h3>
+          <div id="exercises-m4"></div>
+        </div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="m4">
+            <span>Marcar Módulo 4 como revisado para a prova</span>
+          </label>
+          <a class="btn btn-secondary btn-sm" href="#modulo-5">Próximo: Módulo 5 →</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           MÓDULO 5: PLACA DE1-SoC E FLUXO ATÉ O CHIP
+           ================================================================ -->
+      <section class="course-module" id="modulo-5">
+        <div class="module-header">
+          <p class="eyebrow">Módulo 05 · UP4 e UP5</p>
+          <h2>Placa DE1-SoC e Fluxo Completo até o Chip</h2>
+          <p class="module-lead">
+            O caminho do seu arquivo <code>.v</code> até o silício do Cyclone V (<code>5CSEMA5F31C6</code>) e todas as pegadinhas de pinagem da placa DE1-SoC.
+          </p>
+        </div>
+
+        <!-- 5.1 Fluxo até o Chip -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">5.1</span> Fluxo Completo: do RTL ao Bitstream na FPGA</h3>
+          <div class="flow-steps">
+            <div class="flow-step">
+              <div class="step-idx">1 · RTL</div>
+              <strong>Verilog Sintetizável</strong>
+              <span>Sem <code>#delay</code>, sem <code>$display</code> e sem comandos só de simulação.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">2 · SIMULAÇÃO</div>
+              <strong>Testbench</strong>
+              <span>Gera clock/estímulos (<code>initial</code>, <code>#10</code>) e valida formas de onda antes da placa.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">3 · SÍNTESE &amp; P&amp;R</div>
+              <strong>Síntese + Fitter</strong>
+              <span>Traduz RTL em LUTs/FFs e faz <em>Place &amp; Route</em> na Switch Matrix do Cyclone V.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">4 · PINAGEM</div>
+              <strong>Arquivo <code>.qsf</code></strong>
+              <span>Mapeia portas do top-level (<code>SW</code>, <code>LEDR</code>, <code>HEX0</code>) aos pinos físicos do chip.</span>
+            </div>
+            <div class="flow-step">
+              <div class="step-idx">5 · GRAVAÇÃO</div>
+              <strong>Bitstream (JTAG)</strong>
+              <span>Carrega o arquivo <code>.sof</code> na SRAM do FPGA via USB-Blaster (JTAG).</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 Pinagem e Pegadinhas da DE1-SoC -->
+        <div class="topic-block">
+          <h3><span class="topic-tag">5.2</span> Pinagem e Pegadinhas Clássicas da Placa DE1-SoC</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Periférico</th>
+                  <th>Largura</th>
+                  <th>Nível Ativo</th>
+                  <th>Pegadinha / Regra de Prova</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono"><strong>CLOCK_50</strong></td>
+                  <td class="mono">1 bit</td>
+                  <td>Borda <code>posedge</code></td>
+                  <td><strong>50 MHz</strong> (T = 20 ns). <code>0,5 s</code> = 25.000.000 ciclos (0..24.999.999, 25 bits). <code>1 s</code> = 50.000.000 ciclos (0..49.999.999, 26 bits).</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>SW[9:0]</strong></td>
+                  <td class="mono">10 chaves</td>
+                  <td><strong>Ativo em 1</strong></td>
+                  <td>Chave para cima = <code>1</code>, para baixo = <code>0</code>.</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>LEDR[9:0]</strong></td>
+                  <td class="mono">10 LEDs</td>
+                  <td><strong>Ativo em 1</strong></td>
+                  <td><code>1</code> = LED vermelho aceso, <code>0</code> = apagado.</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>KEY[3:0]</strong></td>
+                  <td class="mono">4 botões</td>
+                  <td><strong style="color:#f87171;">ATIVO EM 0!</strong></td>
+                  <td>Solto = <code>1</code>, Pressionado = <code>0</code>. Use <code>!KEY[0]</code> e <code>negedge KEY[0]</code>. Para contar apertos, use <strong>debouncing</strong> + <strong>sincronizador de 2 Flip-Flops</strong>!</td>
+                </tr>
+                <tr>
+                  <td class="mono"><strong>HEX0..HEX5</strong></td>
+                  <td class="mono">7 bits cada</td>
+                  <td><strong style="color:#f87171;">ATIVO EM 0!</strong></td>
+                  <td><strong>Anodo comum</strong> (<code>0</code> acende, <code>1</code> apaga). Ordem dos bits: <code>{g, f, e, d, c, b, a}</code>, sendo <code>HEX0[0]=a</code> e <code>HEX0[6]=g</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="code-block">
+            <div class="code-header">
+              <span>Sincronizador de 2 Flip-Flops (evita metaestabilidade em sinais externos como KEY)</span>
+              <button type="button" class="copy-btn" data-copy-target>Copiar</button>
+            </div>
+            <pre><code class="language-verilog">reg key_ff1, key_sync;
+always @(posedge CLOCK_50) begin
+    key_ff1  &lt;= ~KEY[1]; // inverte para ativo-alto e captura no 1º FF
+    key_sync &lt;= key_ff1; // estabiliza no 2º FF antes de entrar na lógica
+end</code></pre>
+          </div>
+        </div>
+
+        <!-- LAB 2: SIMULADOR INTERATIVO DO DISPLAY HEX0[6:0] -->
+        <div class="lab-panel" id="lab-hex0">
+          <div class="lab-header">
+            <div>
+              <p class="eyebrow">Laboratório Interativo 03 · DE1-SoC</p>
+              <h3>Simulador do Display de 7 Segmentos <code>HEX0[6:0]</code></h3>
+              <p>Anodo comum (<strong>ativo em 0</strong>): clique nos segmentos <code>a–g</code> ou nos bits para montar qualquer caractere.</p>
+            </div>
+          </div>
+
+          <div class="preset-row" id="hex-presets"></div>
+
+          <div class="hex-lab-grid">
+            <div class="hex-board">
+              <svg class="hex-svg" viewBox="0 0 140 220" role="img" aria-label="Display 7 segmentos HEX0 interativo">
+                <!-- a (bit 0) -->
+                <polygon class="hex-seg" data-seg-index="0" points="30,18 110,18 100,32 40,32" />
+                <text class="hex-seg-label" x="70" y="25">a</text>
+                <!-- b (bit 1) -->
+                <polygon class="hex-seg" data-seg-index="1" points="113,22 123,32 117,100 105,94 109,35" />
+                <text class="hex-seg-label" x="114" y="64">b</text>
+                <!-- c (bit 2) -->
+                <polygon class="hex-seg" data-seg-index="2" points="116,118 110,188 100,196 95,184 101,124" />
+                <text class="hex-seg-label" x="106" y="158">c</text>
+                <!-- d (bit 3) -->
+                <polygon class="hex-seg" data-seg-index="3" points="36,188 96,188 105,202 25,202" />
+                <text class="hex-seg-label" x="65" y="195">d</text>
+                <!-- e (bit 4) -->
+                <polygon class="hex-seg" data-seg-index="4" points="26,118 39,124 33,184 22,196 18,188" />
+                <text class="hex-seg-label" x="28" y="158">e</text>
+                <!-- f (bit 5) -->
+                <polygon class="hex-seg" data-seg-index="5" points="29,22 39,35 35,94 23,100 19,32" />
+                <text class="hex-seg-label" x="29" y="64">f</text>
+                <!-- g (bit 6) -->
+                <polygon class="hex-seg" data-seg-index="6" points="34,103 106,103 113,110 105,117 33,117 26,110" />
+                <text class="hex-seg-label" x="70" y="110">g</text>
+              </svg>
+              <span class="mono" style="font-size:0.74rem;color:var(--text-muted);">HEX0[6:0] = {g,f,e,d,c,b,a}</span>
+            </div>
+
+            <div>
+              <div class="hex-bits-grid" id="hex-bits-grid"></div>
+              <div class="hex-readout">
+                <div class="hex-readout-item">
+                  <small>Literal Binário (ativo em 0)</small>
+                  <strong id="hex-out-bin">7'b100_0000</strong>
+                </div>
+                <div class="hex-readout-item">
+                  <small>Literal Hexadecimal</small>
+                  <strong id="hex-out-hex">7'h40</strong>
+                </div>
+              </div>
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>Linha pronta para Verilog</span>
+                  <button type="button" class="copy-btn" data-copy-target>Copiar</button>
+                </div>
+                <pre><code id="hex-out-verilog">HEX0 = 7'b100_0000; // 7'h40</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="exercises-box">
+          <h3>Exercícios de Fixação — Módulo 5</h3>
+          <div id="exercises-m5"></div>
+        </div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="m5">
+            <span>Marcar Módulo 5 como revisado para a prova</span>
+          </label>
+          <a class="btn btn-primary btn-sm" href="#simulado">Ir para o Simulado Final →</a>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SIMULADO FINAL COMPLETO (7 QUESTÕES)
+           ================================================================ -->
+      <section class="course-module" id="simulado">
+        <div class="module-header">
+          <p class="eyebrow">Avaliação Final · Estilo Prova Real</p>
+          <h2>Simulado Final Completo (7 Questões)</h2>
+          <p class="module-lead">
+            3 questões de Arquitetura de Computadores + 3 questões de Lógica Digital, Verilog e DE1-SoC + 1 Questão Integradora de projeto completo de ULA na DE1-SoC com gabarito sintetizável.
+          </p>
+        </div>
+
+        <div class="exam-summary">
+          <strong class="mono" id="exam-score-text" style="font-size:0.86rem;color:var(--accent-hover);">
+            Objetivas respondidas: 0/6 · Acertos: 0/6 (+ 1 Questão Integradora)
+          </strong>
+          <button type="button" class="btn btn-secondary btn-sm" id="exam-reset-btn">Refazer Simulado</button>
+        </div>
+
+        <div id="exam-questions"></div>
+
+        <div class="module-checklist">
+          <label class="check-toggle">
+            <input type="checkbox" data-progress-key="simulado">
+            <span>Concluí o Simulado Final e revisei todos os gabaritos</span>
+          </label>
+          <a class="btn btn-ghost btn-sm" href="#inicio">Voltar ao topo ↑</a>
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Curso Intensivo de Arquitetura de Computadores, Verilog &amp; DE1-SoC (Cyclone V <code>5CSEMA5F31C6</code>)</span>
+        <span>Repositório: <a href="https://github.com/maria-mach/estudo_arquitetura" target="_blank" rel="noopener">maria-mach/estudo_arquitetura</a></span>
+      </footer>
+
+    </main>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
