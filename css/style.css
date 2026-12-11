@@ -252,7 +252,7 @@ strong {
    Layout Principal (Sidebar + Conteúdo)
    ========================================================================== */
 .app-shell {
-  display: flex;
+  display: block;
   padding-top: var(--header-h);
   padding-left: var(--sidebar-w);
   min-height: 100vh;
