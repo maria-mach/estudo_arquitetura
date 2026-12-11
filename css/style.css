@@ -254,6 +254,7 @@ strong {
 .app-shell {
   display: flex;
   padding-top: var(--header-h);
+  padding-left: var(--sidebar-w);
   min-height: 100vh;
 }
 
@@ -349,9 +350,8 @@ strong {
 }
 
 .main-content {
-  flex: 1;
-  margin-left: var(--sidebar-w);
-  max-width: 1020px;
+  margin: 0 auto;
+  max-width: 1040px;
   padding: 36px 40px 80px;
   width: 100%;
 }
@@ -1466,8 +1466,12 @@ tbody tr:hover {
     display: block;
   }
 
+  .app-shell {
+    padding-left: 0;
+  }
+
   .main-content {
-    margin-left: 0;
+    margin: 0 auto;
     padding: 24px 20px 64px;
   }
 
